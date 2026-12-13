@@ -3,6 +3,7 @@
 **For:** Sales rep, before the dry run on Tuesday and the 30-minute call on Thursday.
 **Audience on the call:** Director of Applications Engineering + 2 people from their Sales team.
 **What we're showing:** a Rapidflare agent running on *their* 20 datasheets (Jetson modules, IGX, dev kits and partner systems). It answers the questions their applications engineers (AEs) answer all day, and every answer cites the datasheet and page.
+**Videos:** [Loom 1: solution walkthrough](https://www.loom.com/share/976146642bab4257967ecb15d1b823b2) · [Loom 2: simulated demo call](https://www.loom.com/share/7238145d857647c68a3a209e7df467fd)
 
 ---
 

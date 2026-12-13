@@ -11,7 +11,7 @@ modules and partner systems built on them. The work has three parts:
 3. **Demo Pack.** The Sales rep's brief for the call
    ([PDF](demo/DEMO_PACK.pdf) · [Markdown](demo/DEMO_PACK.md)).
 
-**Videos:** [Loom 1: solution walkthrough](https://www.loom.com/share/976146642bab4257967ecb15d1b823b2) · Loom 2: simulated demo call (link coming)
+**Videos:** [Loom 1: solution walkthrough](https://www.loom.com/share/976146642bab4257967ecb15d1b823b2) · [Loom 2: simulated demo call](https://www.loom.com/share/7238145d857647c68a3a209e7df467fd)
 
 | | |
 |---|---|
