@@ -18,7 +18,7 @@ modules and partner systems built on them. The work has three parts:
 | **Accuracy** | **100% of 1,775 cells** (20 products × 89 of the 96 columns) against independently labelled ground truth ([report](out/eval_report.md), [scope](#accuracy)) |
 | QA findings | 17 warnings, 26 info: conflicts between datasheets, dGPU-inflated TOPS, contradictions, EOL parts ([QA sheet](out/qa.csv)) |
 | Runtime | ~0.4 s for 20 PDFs; deterministic (same PDFs → identical catalog) |
-| Tests | 53 passing, plus 1 known failure documenting an unsupported layout |
+| Tests | 56 passing, plus 1 known failure documenting an unsupported layout |
 
 ### Where each part of the brief is answered
 
@@ -267,24 +267,25 @@ Cell accuracy 100.0% on 1,775 cells: 565 correct values, 1,210 correctly blank,
 
 ## What would break if the datasheets came in a different layout
 
-The tests in `tests/test_layouts.py` generate PDFs in layouts that this set
-doesn't use, to check this directly.
+The tests in `tests/test_layouts.py` and `tests/test_normalize.py` generate PDFs
+and values in formats this set doesn't use, to check this directly. Rows marked
+*(tested)* have a test; the others are reasoned from how the reader works.
 
 | Layout | Result |
 |---|---|
-| 2-column `Parameter / Value` table, **no ruling lines**, other labels and units (°F, kg, `9-36 VDC`, `10/100/1000`) | ✅ Works: the word-position strategy takes over and units are converted |
-| No table at all: `Label: value` lines | ✅ Works through the free-text fallback (medium confidence, flagged in QA) |
-| Unknown attribute labels | ✅ Kept in Specs as `(unmapped)` + QA info, not dropped |
-| Other vendors' value wording (`15W / 30W / 50W`, `4x 1GbE`, `Not available`, `N/A`) | ✅ Parsed (tested). Anything ambiguous (`10GbE` under a count label, `M.2 2280 NVMe` as storage) is left blank and raised as a QA warning instead of stored wrong. |
-| A table continued on a new page, header repeated or not | ✅ Handled; ruled and unruled tables are both tested (QA notes when columns are carried over) |
-| Category printed **once per group** (`Memory` on the first row only) | ✅ Following rows inherit it; wrapped labels are still joined (tested) |
-| No `Device Type` row, summary says "system-on-module" | ✅ Classified as Module, not System (tested) |
-| **One column per SKU** (8GB / 16GB side by side) | ❌ Breaks: the pipeline assumes one product per PDF (`xfail` test). It needs SKU-column detection that splits the PDF into several rows. |
+| 2-column `Parameter / Value` table, **no ruling lines**, other labels and units (°F, kg, `9-36 VDC`, `10/100/1000`) | ✅ Works: the word-position strategy takes over and units are converted *(tested)* |
+| No table at all: `Label: value` lines | ✅ Works through the free-text fallback (medium confidence, flagged in QA) *(tested)* |
+| Unknown attribute labels | ✅ Kept in Specs as `(unmapped)` + QA info, not dropped *(tested)* |
+| Other vendors' value wording (`15W / 30W / 50W`, `4x 1GbE`, `Not available`, `N/A`) | ✅ Parsed (tested). Anything ambiguous (`10GbE` under a count label, `M.2 2280 NVMe` as storage) is left blank and raised as a QA warning instead of stored wrong *(tested)*. |
+| A table continued on a new page, header repeated or not | ✅ Handled; QA notes when columns are carried over *(tested)* |
+| Category printed **once per group** (`Memory` on the first row only) | ✅ Following rows inherit it; wrapped labels are still joined *(tested)* |
+| No `Device Type` row, summary says "system-on-module" | ✅ Classified as Module, not System *(tested)* |
+| **One column per SKU** (8GB / 16GB side by side) | ❌ Breaks: the pipeline assumes one product per PDF (`xfail` test). It needs SKU-column detection that splits the PDF into several rows *(tested, expected failure)*. |
 | **Scanned or image-only PDFs** | ❌ No text layer. Needs an OCR step (e.g. Tesseract) before the reader; still no LLM. |
 | Specs only in **prose or bullets** ("Powered by an 8-core…") | ⚠️ Only the summary regexes apply; most values would be missed |
-| **Two tables side by side** on one page | ⚠️ The ruled-table strategy works, but the word-position fallback would merge the columns |
+| **Two tables side by side** on one page | ⚠️ Not tested. pdfplumber should detect two ruled tables separately, but the word-position strategy assumes one set of columns per page, and the two strategies would disagree (flagged in QA) |
 | A banner or logo text **larger than the title** | ⚠️ Wrong product name. The file-name fallback only triggers when no title is found or it is implausibly long (>12 words). |
-| **Decimal commas** (`1,5 W`) or non-English labels | ❌ `1,5` is read as `1`. Needs locale detection. |
+| **Decimal commas** (`7,5–15 W`) or non-English labels | ❌ Not converted, because `1,500` is ambiguous without the document's locale. Decimal commas are detected and raised as a QA warning, so the wrong value is never silent *(tested)*. Non-English labels would land as `(unmapped)`. |
 
 ## Where an LLM would have helped
 

@@ -108,3 +108,15 @@ def test_bool_negatives_and_unknowns(raw, expected):
 
 def test_dims_with_x_and_no_spaces():
     assert parse_dims("100x87mm")[0] == [100, 87, None]
+
+
+@pytest.mark.parametrize("raw,parser,unit", [("7,5–15 W", "range", "W"), ("1,5 W", "quantity", "W")])
+def test_decimal_comma_is_flagged(raw, parser, unit):
+    from jetson_catalog.normalize import parse
+    assert is_check(parse(parser, raw, unit)[1])
+
+
+def test_thousands_separator_is_not_flagged():
+    from jetson_catalog.normalize import parse
+    values, note = parse("quantity", "2,700 g", "g")
+    assert values == [2700] and not is_check(note)

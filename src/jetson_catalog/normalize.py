@@ -214,5 +214,13 @@ PARSERS = {
 }
 
 
+# "7,5 W" or "1,5": a comma followed by 1–2 digits is a decimal comma, not a
+# thousands separator. Converting it safely needs the document's locale, so flag it.
+DECIMAL_COMMA = re.compile(r"\d,\d{1,2}(?!\d)")
+
+
 def parse(parser: str, raw: str, unit: str) -> tuple[list, str]:
-    return PARSERS[parser](raw, unit)
+    values, note = PARSERS[parser](raw, unit)
+    if parser != "text" and DECIMAL_COMMA.search(raw):
+        note = join(note, check(f"'{raw}' looks like it uses a decimal comma; value may be wrong"))
+    return values, note
