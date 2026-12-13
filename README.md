@@ -215,6 +215,21 @@ datasheets say**. It doesn't say the datasheets are right; the QA sheet covers t
   synonyms from other vendors, but a new vendor's labels will need new aliases.
   Until then those values land in Specs as `(unmapped)` and appear in QA.
 
+## Where the agent falls short
+
+- **The filtering is done by the model.** The agent reads the catalog as text
+  and checks the rows itself. That works for 20 products, but at 2,000 a model
+  will miss rows. **Change:** give it a query tool over the catalog (SQL or
+  pandas over `out/catalog.csv`), so filters are computed and the model only
+  explains the results.
+- **It can only be as good as the data.** Lifecycle is blank for 15 of 20
+  products, and TOPS basis for 7 of 15, so it often has to say "not stated".
+  **Change:** get the prospect's lifecycle list, and add an override layer for
+  facts they confirm.
+- **Its answers were graded by hand.** **Change:** run the 7 demo queries in
+  `demo/demo_queries.md` as an automated regression test, scoring each answer
+  against its expected answer.
+
 ## What would break if the datasheets came in a different layout
 
 The tests in `tests/test_layouts.py` generate PDFs in layouts that this set
