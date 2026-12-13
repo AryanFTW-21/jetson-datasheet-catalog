@@ -1,0 +1,28 @@
+[project]
+name = "jetson-catalog"
+version = "0.1.0"
+description = "Rule-based ingestion pipeline: NVIDIA Jetson / partner datasheet PDFs to an Excel product catalog (no LLM)."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "openpyxl>=3.1.5",
+    "pandas>=3.1.2",
+    "pdfplumber>=0.11.11",
+    "pymupdf>=2.2",
+]
+
+[project.scripts]
+jetson-catalog = "jetson_catalog:main"
+jetson-catalog-eval = "jetson_catalog.evaluate:main"
+
+[build-system]
+requires = ["uv_build>=0.13.12,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
