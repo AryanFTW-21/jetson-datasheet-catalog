@@ -5,6 +5,9 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+import re
+import zipfile
+from datetime import datetime
 from collections import Counter
 from pathlib import Path
 
@@ -272,6 +275,18 @@ def _qa(wb: Workbook, cat: Catalog) -> None:
 
 # --------------------------------------------------------------------------
 
+def _normalize_zip(path: Path) -> None:
+    with zipfile.ZipFile(path) as zin:
+        items = [(i.filename, zin.read(i.filename)) for i in zin.infolist()]
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as zout:
+        for name, data in items:
+            if name == "docProps/core.xml":  # openpyxl stamps 'modified' with the current time
+                data = re.sub(rb"(<dcterms:modified[^>]*>)[^<]*", rb"\g<1>2026-01-01T00:00:00Z", data)
+            info = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            zout.writestr(info, data)
+
+
 def catalog_records(cat: Catalog) -> list[dict]:
     return [{c.key: p.get(c.key) for c in COLUMNS} for p in cat.products]
 
@@ -285,7 +300,11 @@ def write_all(cat: Catalog, xlsx_path: Path, input_dir: Path) -> dict[str, Path]
     _compat(wb, cat)
     _dictionary(wb, cat)
     _qa(wb, cat)
+    # Pin metadata and zip timestamps so the same PDFs give a byte-identical file.
+    wb.properties.creator = "jetson-catalog"
+    wb.properties.created = wb.properties.modified = datetime(2026, 1, 1)
     wb.save(xlsx_path)
+    _normalize_zip(xlsx_path)
 
     out = xlsx_path.parent
     paths = {"xlsx": xlsx_path}
