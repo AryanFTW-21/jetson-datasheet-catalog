@@ -9,7 +9,7 @@ modules and partner systems built on them. The work has three parts:
 2. **Agent.** A product assistant grounded only in that catalog
    ([`agent/`](agent/)).
 3. **Demo Pack.** The Sales rep's brief for the call
-   ([`demo/DEMO_PACK.md`](demo/DEMO_PACK.md)).
+   ([PDF](demo/DEMO_PACK.pdf) · [Markdown](demo/DEMO_PACK.md)).
 
 | | |
 |---|---|
@@ -20,15 +20,31 @@ modules and partner systems built on them. The work has three parts:
 | Runtime | ~0.4 s for 20 PDFs, deterministic |
 | Tests | 38 passing, plus 1 known failure documenting an unsupported layout |
 
+### Where each part of the brief is answered
+
+| Brief asks for | Where |
+|---|---|
+| Which information matters, and why | [`docs/datasheet-analysis.md`](docs/datasheet-analysis.md) |
+| How to run it | [How to run](#how-to-run) |
+| Diagram of the end-to-end workflow | [End-to-end workflow](#end-to-end-workflow) |
+| Catalog format, and why | [Catalog format](#catalog-format) |
+| Where extraction fell short | [Where the extraction fell short](#where-the-extraction-fell-short) |
+| What would break with a different layout | [Different layout](#what-would-break-if-the-datasheets-came-in-a-different-layout) |
+| Where an LLM would have helped | [Where an LLM would have helped](#where-an-llm-would-have-helped) |
+| What I noticed reviewing the catalog, and what I'd change | [Reviewing my own catalog](#what-i-noticed-reviewing-my-own-catalog-and-what-id-change) |
+| The Excel catalog | [`out/jetson_catalog.xlsx`](out/jetson_catalog.xlsx) |
+| Agent, demo queries, Demo Pack | [`agent/`](agent/), [`demo/agent_answers.md`](demo/agent_answers.md), [`demo/DEMO_PACK.pdf`](demo/DEMO_PACK.pdf) |
+
 ---
 
 ## How to run
 
-Requires Python 3.12+ and [uv](https://docs.astral.sh/uv/).
+Requires [uv](https://docs.astral.sh/uv/) (`brew install uv` or `pip install uv`). uv fetches Python 3.12+ if needed.
 
 ```bash
-# 1. Put the datasheet PDFs in ./datasheets/ (not committed)
-unzip fde-datasheets.zip -d tmp && mv tmp/datasheets/*.pdf datasheets/
+# 1. Put the datasheet PDFs in ./datasheets/ (not committed).
+#    The zip already contains a datasheets/ folder.
+unzip fde-datasheets.zip
 
 # 2. Build the catalog: PDFs in, one Excel catalog out (+ CSV/JSON copies)
 uv run jetson-catalog                      # --input datasheets --output out/jetson_catalog.xlsx
@@ -285,7 +301,8 @@ What I noticed:
   accuracy eval didn't score. It's fixed.
 - **The catalog is wide and sparse.** There are 97 columns. For the 12
   modules, the ~40 I/O columns are grey, because modules don't have ports.
-  Agents handle this well. A human scrolling past it is slowed down.
+  Filtering in Excel or pandas isn't affected, but a person reading the
+  sheet has to scroll past a lot of empty cells.
 - **Ranking on `ai_tops` alone gives the wrong answer.** It puts IGX Orin 700
   (1,705, including its dGPU) first and leaves out Thor's FP4 figure. That's
   why `ai_perf_basis` and `caveats` exist, and why the agent prompt has a
