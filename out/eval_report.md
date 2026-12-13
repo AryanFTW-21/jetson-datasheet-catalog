@@ -1,4 +1,4 @@
-# Extraction accuracy vs. hand-labelled ground truth
+# Extraction accuracy vs. independently labelled ground truth
 
 - Products: **20**, fields per product: **52**, scored cells: **1035**
 - **Cell accuracy: 100.0%** (value correct, or correctly left blank)

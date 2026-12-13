@@ -18,7 +18,7 @@
   - 5 partner systems: Aetina, Neousys, Seeed, Vecow, AI Blox.
 - **One row per product,** with every spec as a number in a fixed unit (TOPS, W, V, °C, GB…). This is what lets the agent filter and compare exactly.
 - **Every value is traced to its datasheet and page.** Hover over any cell in Excel to see it.
-- **Accuracy: 100% on 1,035 hand-checked cells.** Blanks were checked as well as values, so a value the pipeline invented would count as an error.
+- **Accuracy: 100% on 1,035 cells** against an independently labelled ground truth (all 20 datasheets × 52 fields). Blanks were checked as well as values, so a value the pipeline invented would count as an error.
 - **The QA sheet flags issues in their own datasheets.** They're worth knowing before the call:
   - **Neousys NRU-120S** quotes **22 TOPS** (INT8 dense) for an AGX Xavier, while NVIDIA's AGX Xavier sheet says **32 TOPS**.
   - **IGX Orin 700's 1,705 TOPS** includes a discrete GPU, so it isn't comparable with module-only figures.

@@ -1,4 +1,4 @@
-"""Regression gate: the catalog must match the hand-labelled ground truth."""
+"""Regression gate: the catalog must match the independently labelled ground truth."""
 
 from pathlib import Path
 

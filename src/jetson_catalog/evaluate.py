@@ -1,7 +1,8 @@
-"""Score the pipeline against hand-labelled ground truth.
+"""Score the pipeline against independently labelled ground truth.
 
-``tests/ground_truth.json`` was labelled independently from the PDFs, using
-PyMuPDF rather than pdfplumber, by a reviewer who had not seen this code.
+``tests/ground_truth.json`` was labelled directly from the PDFs by a separate AI
+session that never saw this code, reading them with PyMuPDF rather than
+pdfplumber, and spot-checked against the PDFs.
 Every field is scored for every product, including fields that should be
 blank, so the score penalizes invented values as well as missed ones.
 
@@ -94,7 +95,7 @@ def evaluate(input_dir: Path, truth_path: Path) -> dict:
 def report_markdown(r: dict) -> str:
     o = r["outcome"]
     lines = [
-        "# Extraction accuracy vs. hand-labelled ground truth",
+        "# Extraction accuracy vs. independently labelled ground truth",
         "",
         f"- Products: **{r['products']}**, fields per product: **{r['fields_per_product']}**, "
         f"scored cells: **{r['scored_cells']}**",

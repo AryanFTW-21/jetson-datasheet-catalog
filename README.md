@@ -15,7 +15,7 @@ modules and partner systems built on them. The work has three parts:
 |---|---|
 | Products | 20 (12 modules, 2 developer kits, 1 board kit, 5 partner edge systems) |
 | Values extracted | 614 values with a source; 0 table attributes left unmapped (77 distinct attributes) |
-| **Accuracy** | **100% of 1,035 cells** against independent hand-labelled ground truth ([report](out/eval_report.md)) |
+| **Accuracy** | **100% of 1,035 cells** against independently labelled ground truth ([report](out/eval_report.md)) |
 | QA findings | 16 warnings, 21 info: conflicts between datasheets, dGPU-inflated TOPS, contradictions, EOL parts ([QA sheet](out/qa.csv)) |
 | Runtime | ~0.4 s for 20 PDFs, deterministic |
 | Tests | 38 passing, plus 1 known failure documenting an unsupported layout |
@@ -33,7 +33,7 @@ unzip fde-datasheets.zip -d tmp && mv tmp/datasheets/*.pdf datasheets/
 # 2. Build the catalog: PDFs in, one Excel catalog out (+ CSV/JSON copies)
 uv run jetson-catalog                      # --input datasheets --output out/jetson_catalog.xlsx
 
-# 3. Measure accuracy against the hand-labelled ground truth
+# 3. Measure accuracy against the independently labelled ground truth
 uv run jetson-catalog-eval                 # writes out/eval_report.md
 
 # 4. Tests (parsers, alternative layouts, accuracy gate)
@@ -266,7 +266,8 @@ LLMs aren't allowed between the PDFs and the Excel file, so they belong
    matrix, two-column page) and output a parser config that the deterministic
    reader then runs.
 4. **Labelling ground truth.** This is how `tests/ground_truth.json` was made:
-   a separate AI session labelled the fields and a human spot-checked them.
+   a separate AI session labelled the fields and re-checked a sample against
+   the PDFs. At scale, a person would review a sample of the labels.
 5. **Explaining QA findings.** An LLM could turn the QA sheet into plain-English
    questions for the customer's applications engineers ("Is NRU-120S's 22 TOPS
    dense INT8, while the module's 32 is sparse?").
