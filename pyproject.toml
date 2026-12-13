@@ -14,6 +14,7 @@ dependencies = [
 [project.scripts]
 jetson-catalog = "jetson_catalog:main"
 jetson-catalog-eval = "jetson_catalog.evaluate:main"
+jetson-catalog-agent-pack = "jetson_catalog.agent_pack:main"
 
 [build-system]
 requires = ["uv_build>=0.13.12,<0.14.0"]
