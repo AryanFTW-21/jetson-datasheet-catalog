@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
 from collections import Counter
-from datetime import datetime, timezone
 from pathlib import Path
 
 from openpyxl import Workbook
@@ -54,9 +54,16 @@ def _autosize(ws, min_w: int = 8, max_w: int = 60, start_row: int = 1) -> None:
 
 
 def _cell_value(v):
-    if isinstance(v, bool):
-        return "Yes" if v else "No"
+    """Values are written as their real type: numbers as numbers, yes/no as TRUE/FALSE."""
     return v
+
+
+def _fingerprint(cat: Catalog) -> str:
+    h = hashlib.sha256()
+    for p in sorted(cat.products, key=lambda p: p.doc.file):
+        h.update(p.doc.file.encode())
+        h.update(p.doc.path.read_bytes())
+    return h.hexdigest()[:16]
 
 
 # --------------------------------------------------------------------------
@@ -66,13 +73,15 @@ def _about(wb: Workbook, cat: Catalog, input_dir: Path) -> None:
     ws.title = "About"
     counts = Counter(p.get("product_category") for p in cat.products)
     sev = Counter(i.severity for i in cat.issues)
-    mapped = [f for f in cat.facts if f.column]
+    sourced = [f for f in cat.facts if f.column not in ("summary", "product_id")]
+    unmapped = sum(1 for f in sourced if f.column is None)
     lines = [
         ("NVIDIA Marketplace: Jetson & partner product catalog", None),
-        ("Generated", datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")),
+        ("Input fingerprint", "SHA-256 of the input PDFs: " + _fingerprint(cat) +
+         " (same inputs → byte-identical catalog)"),
         ("Source", f"{len(cat.products)} datasheet PDFs in '{input_dir.name}/'"),
         ("Products", ", ".join(f"{counts[c]} {c}" for c in CATEGORIES if counts[c])),
-        ("Values extracted", f"{len(mapped)} mapped values ({sum(1 for f in cat.facts if not f.column)} unmapped)"),
+        ("Values extracted", f"{len(sourced)} values, each with datasheet + page ({unmapped} unmapped attributes)"),
         ("QA findings", f"{sev['error']} errors, {sev['warning']} warnings, {sev['info']} info"),
         ("Extraction", "Rule-based: pdfplumber tables + word-layout cross-check + summary regex. No LLM."),
         ("", None),
@@ -97,14 +106,17 @@ def _about(wb: Workbook, cat: Catalog, input_dir: Path) -> None:
         if b is not None:
             ws.cell(row=r, column=2, value=b)
     ws["A1"].font = Font(bold=True, size=14)
-    for r in (9, 16):
-        ws.cell(row=r, column=1).font = HEAD_FONT
-        ws.cell(row=r, column=2).font = HEAD_FONT
-    ws["A18"].fill, ws["A19"].fill = NA_FILL, GAP_FILL
-    ws["A20"].font, ws["A21"].font = DERIVED_FONT, SUMMARY_FONT
+    row_of = {a: r for r, (a, _) in enumerate(lines, start=1) if a}
+    for label in ("Sheet", "Legend"):
+        ws.cell(row=row_of[label], column=1).font = HEAD_FONT
+        ws.cell(row=row_of[label], column=2).font = HEAD_FONT
+    ws.cell(row=row_of["Grey cell"], column=1).fill = NA_FILL
+    ws.cell(row=row_of["Yellow cell"], column=1).fill = GAP_FILL
+    ws.cell(row=row_of["Blue italic"], column=1).font = DERIVED_FONT
+    ws.cell(row=row_of["Brown text"], column=1).font = SUMMARY_FONT
     ws.column_dimensions["A"].width = 20
     ws.column_dimensions["B"].width = 120
-    for row in ws.iter_rows():
+    for row in ws.iter_rows(min_row=2):
         for c in row:
             c.alignment = Alignment(wrap_text=True, vertical="top")
 

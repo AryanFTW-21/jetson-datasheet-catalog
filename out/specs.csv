@@ -1,14 +1,14 @@
 product_id,product_name,catalog_column,value,unit,spec_type,printed_attribute,printed_value,source_file,page,method,confidence,note
 AI_Blox_Blox_MX1010_1,Blox - MX1010-1,product_name,Blox - MX1010-1,,,(title),Blox - MX1010-1,AI_Blox_Blox_MX1010_1_datasheet.pdf,1,title,high,
-AI_Blox_Blox_MX1010_1,Blox - MX1010-1,poe,Yes,,I/O,PoE,Yes,AI_Blox_Blox_MX1010_1_datasheet.pdf,1,table,high,
-AI_Blox_Blox_MX1010_1,Blox - MX1010-1,hdmi,Yes,,I/O,HDMI,Yes,AI_Blox_Blox_MX1010_1_datasheet.pdf,1,table,high,
-AI_Blox_Blox_MX1010_1,Blox - MX1010-1,mpcie,Yes,,I/O,mPCIe,Yes,AI_Blox_Blox_MX1010_1_datasheet.pdf,1,table,high,
-AI_Blox_Blox_MX1010_1,Blox - MX1010-1,can_bus,Yes,,I/O,CAN Bus,Yes,AI_Blox_Blox_MX1010_1_datasheet.pdf,1,table,high,
-AI_Blox_Blox_MX1010_1,Blox - MX1010-1,m2_slot,Yes,,I/O,M.2 Slot,Yes,AI_Blox_Blox_MX1010_1_datasheet.pdf,1,table,high,
-AI_Blox_Blox_MX1010_1,Blox - MX1010-1,sim_slot,Yes,,I/O,SIM Slot,Yes,AI_Blox_Blox_MX1010_1_datasheet.pdf,1,table,high,
+AI_Blox_Blox_MX1010_1,Blox - MX1010-1,poe,True,,I/O,PoE,Yes,AI_Blox_Blox_MX1010_1_datasheet.pdf,1,table,high,
+AI_Blox_Blox_MX1010_1,Blox - MX1010-1,hdmi,True,,I/O,HDMI,Yes,AI_Blox_Blox_MX1010_1_datasheet.pdf,1,table,high,
+AI_Blox_Blox_MX1010_1,Blox - MX1010-1,mpcie,True,,I/O,mPCIe,Yes,AI_Blox_Blox_MX1010_1_datasheet.pdf,1,table,high,
+AI_Blox_Blox_MX1010_1,Blox - MX1010-1,can_bus,True,,I/O,CAN Bus,Yes,AI_Blox_Blox_MX1010_1_datasheet.pdf,1,table,high,
+AI_Blox_Blox_MX1010_1,Blox - MX1010-1,m2_slot,True,,I/O,M.2 Slot,Yes,AI_Blox_Blox_MX1010_1_datasheet.pdf,1,table,high,
+AI_Blox_Blox_MX1010_1,Blox - MX1010-1,sim_slot,True,,I/O,SIM Slot,Yes,AI_Blox_Blox_MX1010_1_datasheet.pdf,1,table,high,
 AI_Blox_Blox_MX1010_1,Blox - MX1010-1,usb_ports,1,,I/O,USB Ports,1,AI_Blox_Blox_MX1010_1_datasheet.pdf,1,table,high,
-AI_Blox_Blox_MX1010_1,Blox - MX1010-1,digital_io,Yes,,I/O,Digital IO,Yes,AI_Blox_Blox_MX1010_1_datasheet.pdf,1,table,high,
-AI_Blox_Blox_MX1010_1,Blox - MX1010-1,sd_card,Yes,,I/O,SD/TF Card,Yes,AI_Blox_Blox_MX1010_1_datasheet.pdf,1,table,high,
+AI_Blox_Blox_MX1010_1,Blox - MX1010-1,digital_io,True,,I/O,Digital IO,Yes,AI_Blox_Blox_MX1010_1_datasheet.pdf,1,table,high,
+AI_Blox_Blox_MX1010_1,Blox - MX1010-1,sd_card,True,,I/O,SD/TF Card,Yes,AI_Blox_Blox_MX1010_1_datasheet.pdf,1,table,high,
 AI_Blox_Blox_MX1010_1,Blox - MX1010-1,can_ports,1,,I/O,CAN Port Count,1,AI_Blox_Blox_MX1010_1_datasheet.pdf,1,table,high,
 AI_Blox_Blox_MX1010_1,Blox - MX1010-1,ethernet_ports,1,,I/O,Ethernet Ports,1,AI_Blox_Blox_MX1010_1_datasheet.pdf,1,table,high,
 AI_Blox_Blox_MX1010_1,Blox - MX1010-1,mpcie_slots,1,,I/O,Mini-PCIe Slot Count,1,AI_Blox_Blox_MX1010_1_datasheet.pdf,1,table,high,
@@ -33,20 +33,20 @@ AI_Blox_Blox_MX1010_1,Blox - MX1010-1,width_mm,41,mm,Mechanical,Dimensions,115 �
 AI_Blox_Blox_MX1010_1,Blox - MX1010-1,height_mm,227.2,mm,Mechanical,Dimensions,115 × 41 × 227.2 mm,AI_Blox_Blox_MX1010_1_datasheet.pdf,1,table,high,
 AI_Blox_Blox_MX1010_1,Blox - MX1010-1,vibration_rating,EN 60068-2-6/EN 60068-2-27,,Mechanical,Vibration Rating,EN 60068-2-6/EN 60068-2-27,AI_Blox_Blox_MX1010_1_datasheet.pdf,1,table,high,
 AI_Blox_Blox_MX1010_1,Blox - MX1010-1,fp32_tflops,0.236,TFLOPS,Performance,Max FP32 TFLOPS,0.236 TFLOPS,AI_Blox_Blox_MX1010_1_datasheet.pdf,1,table,high,
-AI_Blox_Blox_MX1010_1,Blox - MX1010-1,wifi_bt,Yes,,Connectivity,WiFi/Bluetooth,Yes,AI_Blox_Blox_MX1010_1_datasheet.pdf,1,table,high,
+AI_Blox_Blox_MX1010_1,Blox - MX1010-1,wifi_bt,True,,Connectivity,WiFi/Bluetooth,Yes,AI_Blox_Blox_MX1010_1_datasheet.pdf,1,table,high,
 AI_Blox_Blox_MX1010_1,Blox - MX1010-1,cellular,4G/LTE,,Connectivity,Cellular,4G/LTE,AI_Blox_Blox_MX1010_1_datasheet.pdf,1,table,high,
 AI_Blox_Blox_MX1010_1,Blox - MX1010-1,platform,Jetson,,Compatibility,Compute Platforms,NVIDIA Jetson,AI_Blox_Blox_MX1010_1_datasheet.pdf,1,table,high,'NVIDIA ' prefix removed
 AI_Blox_Blox_MX1010_1,Blox - MX1010-1,module_family,Jetson Nano,,Compatibility,Compute Module Families,Jetson Nano,AI_Blox_Blox_MX1010_1_datasheet.pdf,2,table,high,
 Aetina_AIB_MN33_S1,AIB-MN33-S1,product_name,AIB-MN33-S1,,,(title),AIB-MN33-S1,Aetina_AIB_MN33_S1_datasheet.pdf,1,title,high,
-Aetina_AIB_MN33_S1,AIB-MN33-S1,poe,Yes,,I/O,PoE,Yes,Aetina_AIB_MN33_S1_datasheet.pdf,1,table,high,
-Aetina_AIB_MN33_S1,AIB-MN33-S1,hdmi,Yes,,I/O,HDMI,Yes,Aetina_AIB_MN33_S1_datasheet.pdf,1,table,high,
-Aetina_AIB_MN33_S1,AIB-MN33-S1,can_bus,Yes,,I/O,CAN Bus,Yes,Aetina_AIB_MN33_S1_datasheet.pdf,1,table,high,
-Aetina_AIB_MN33_S1,AIB-MN33-S1,m2_slot,Yes,,I/O,M.2 Slot,Yes,Aetina_AIB_MN33_S1_datasheet.pdf,1,table,high,
+Aetina_AIB_MN33_S1,AIB-MN33-S1,poe,True,,I/O,PoE,Yes,Aetina_AIB_MN33_S1_datasheet.pdf,1,table,high,
+Aetina_AIB_MN33_S1,AIB-MN33-S1,hdmi,True,,I/O,HDMI,Yes,Aetina_AIB_MN33_S1_datasheet.pdf,1,table,high,
+Aetina_AIB_MN33_S1,AIB-MN33-S1,can_bus,True,,I/O,CAN Bus,Yes,Aetina_AIB_MN33_S1_datasheet.pdf,1,table,high,
+Aetina_AIB_MN33_S1,AIB-MN33-S1,m2_slot,True,,I/O,M.2 Slot,Yes,Aetina_AIB_MN33_S1_datasheet.pdf,1,table,high,
 Aetina_AIB_MN33_S1,AIB-MN33-S1,m2_keys,"B-key 3052, E-key 2230, M-key 2242",,I/O,M.2 Slots (Key / Size),"B-key 3052, E-key 2230, M-key 2242",Aetina_AIB_MN33_S1_datasheet.pdf,1,table,high,
-Aetina_AIB_MN33_S1,AIB-MN33-S1,sim_slot,Yes,,I/O,SIM Slot,Yes,Aetina_AIB_MN33_S1_datasheet.pdf,1,table,high,
+Aetina_AIB_MN33_S1,AIB-MN33-S1,sim_slot,True,,I/O,SIM Slot,Yes,Aetina_AIB_MN33_S1_datasheet.pdf,1,table,high,
 Aetina_AIB_MN33_S1,AIB-MN33-S1,usb_ports,4,,I/O,USB Ports,4,Aetina_AIB_MN33_S1_datasheet.pdf,1,table,high,
-Aetina_AIB_MN33_S1,AIB-MN33-S1,digital_io,Yes,,I/O,Digital IO,Yes,Aetina_AIB_MN33_S1_datasheet.pdf,1,table,high,
-Aetina_AIB_MN33_S1,AIB-MN33-S1,serial_com,Yes,,I/O,Serial COM,Yes,Aetina_AIB_MN33_S1_datasheet.pdf,1,table,high,
+Aetina_AIB_MN33_S1,AIB-MN33-S1,digital_io,True,,I/O,Digital IO,Yes,Aetina_AIB_MN33_S1_datasheet.pdf,1,table,high,
+Aetina_AIB_MN33_S1,AIB-MN33-S1,serial_com,True,,I/O,Serial COM,Yes,Aetina_AIB_MN33_S1_datasheet.pdf,1,table,high,
 Aetina_AIB_MN33_S1,AIB-MN33-S1,mipi_csi_inputs,2,,I/O,MIPI Camera Inputs,2,Aetina_AIB_MN33_S1_datasheet.pdf,1,table,high,
 Aetina_AIB_MN33_S1,AIB-MN33-S1,m2_slots,3,,I/O,M.2 Slot Count,3,Aetina_AIB_MN33_S1_datasheet.pdf,1,table,high,
 Aetina_AIB_MN33_S1,AIB-MN33-S1,can_ports,1,,I/O,CAN Port Count,1,Aetina_AIB_MN33_S1_datasheet.pdf,1,table,high,
@@ -81,7 +81,7 @@ Aetina_AIB_MN33_S1,AIB-MN33-S1,ai_tops,70,TOPS,Performance,Max AI Performance (T
 Aetina_AIB_MN33_S1,AIB-MN33-S1,fp32_tflops,1.56,TFLOPS,Performance,Max FP32 TFLOPS,1.56 TFLOPS,Aetina_AIB_MN33_S1_datasheet.pdf,2,table,high,
 Aetina_AIB_MN33_S1,AIB-MN33-S1,ai_tops_super,117,TOPS,Performance,"Max AI Performance, Super mode (TOPS)",117 TOPS,Aetina_AIB_MN33_S1_datasheet.pdf,2,table,high,
 Aetina_AIB_MN33_S1,AIB-MN33-S1,fp32_tflops_super,2.4,TFLOPS,Performance,"Max FP32 TFLOPS, Super mode",2.4 TFLOPS,Aetina_AIB_MN33_S1_datasheet.pdf,2,table,high,
-Aetina_AIB_MN33_S1,AIB-MN33-S1,wifi_bt,Yes,,Connectivity,WiFi/Bluetooth,Yes,Aetina_AIB_MN33_S1_datasheet.pdf,2,table,high,
+Aetina_AIB_MN33_S1,AIB-MN33-S1,wifi_bt,True,,Connectivity,WiFi/Bluetooth,Yes,Aetina_AIB_MN33_S1_datasheet.pdf,2,table,high,
 Aetina_AIB_MN33_S1,AIB-MN33-S1,cellular,5G,,Connectivity,Cellular,5G,Aetina_AIB_MN33_S1_datasheet.pdf,2,table,high,
 Aetina_AIB_MN33_S1,AIB-MN33-S1,compute_module,Jetson Orin NX 8GB,,Compatibility,Compute Modules,Jetson Orin NX 8GB,Aetina_AIB_MN33_S1_datasheet.pdf,2,table,high,
 Aetina_AIB_MN33_S1,AIB-MN33-S1,platform,Jetson,,Compatibility,Compute Platforms,NVIDIA Jetson,Aetina_AIB_MN33_S1_datasheet.pdf,2,table,high,'NVIDIA ' prefix removed
@@ -99,7 +99,7 @@ NVIDIA_IGX_Orin_700,IGX Orin 700,ai_tops,1705,TOPS,Performance,Max AI Performanc
 NVIDIA_IGX_Orin_700,IGX Orin 700,platform,IGX,,Compatibility,Compute Platforms,NVIDIA IGX,NVIDIA_IGX_Orin_700_datasheet.pdf,1,table,high,'NVIDIA ' prefix removed
 NVIDIA_IGX_Orin_700,IGX Orin 700,module_family,IGX Orin,,Compatibility,Compute Module Families,IGX Orin,NVIDIA_IGX_Orin_700_datasheet.pdf,1,table,high,
 NVIDIA_IGX_Orin_700,IGX Orin 700,lifecycle_until_year,2033,,,(summary text),10-year lifecycle (until 2033),NVIDIA_IGX_Orin_700_datasheet.pdf,1,summary,medium,
-NVIDIA_IGX_Orin_700,IGX Orin 700,dgpu_support,Yes,,,(summary text),dGPU support,NVIDIA_IGX_Orin_700_datasheet.pdf,1,summary,medium,
+NVIDIA_IGX_Orin_700,IGX Orin 700,dgpu_support,True,,,(summary text),dGPU support,NVIDIA_IGX_Orin_700_datasheet.pdf,1,summary,medium,
 NVIDIA_IGX_Orin_700,IGX Orin 700,functional_safety,Yes,,,(summary text),functional safety,NVIDIA_IGX_Orin_700_datasheet.pdf,1,summary,medium,
 NVIDIA_IGX_Orin_700,IGX Orin 700,power_max_w,125.0,,,(summary text),up to 125 W without dGPU,NVIDIA_IGX_Orin_700_datasheet.pdf,1,summary,medium,summary only; without dGPU
 NVIDIA_IGX_T5000,IGX T5000,product_name,IGX T5000,,,(title),IGX T5000,NVIDIA_IGX_T5000_datasheet.pdf,1,title,high,
@@ -117,8 +117,8 @@ NVIDIA_IGX_T5000,IGX T5000,fp4_tflops,2070,TFLOPS,Performance,Max FP4 AI Perform
 NVIDIA_IGX_T5000,IGX T5000,platform,IGX,,Compatibility,Compute Platforms,NVIDIA IGX,NVIDIA_IGX_T5000_datasheet.pdf,1,table,high,'NVIDIA ' prefix removed
 NVIDIA_IGX_T5000,IGX T5000,module_family,IGX Thor,,Compatibility,Compute Module Families,IGX Thor,NVIDIA_IGX_T5000_datasheet.pdf,1,table,high,
 NVIDIA_IGX_T5000,IGX T5000,part_number,900-23834-0080-000,,,(summary text),P/N 900-23834-0080-000,NVIDIA_IGX_T5000_datasheet.pdf,1,summary,medium,summary also mentions P/N 900-13834-0080-001 (another product)
-NVIDIA_IGX_T5000,IGX T5000,dgpu_support,No,,,(summary text),no dGPU support (use IGX T7000),NVIDIA_IGX_T5000_datasheet.pdf,1,summary,medium,
-NVIDIA_IGX_T5000,IGX T5000,functional_safety,Yes,,,(summary text),optional functional safety,NVIDIA_IGX_T5000_datasheet.pdf,1,summary,medium,optional
+NVIDIA_IGX_T5000,IGX T5000,dgpu_support,False,,,(summary text),no dGPU support (use IGX T7000),NVIDIA_IGX_T5000_datasheet.pdf,1,summary,medium,
+NVIDIA_IGX_T5000,IGX T5000,functional_safety,Optional,,,(summary text),optional functional safety,NVIDIA_IGX_T5000_datasheet.pdf,1,summary,medium,
 NVIDIA_IGX_Thor_Developer_Kit_Mini,IGX Thor Developer Kit Mini,product_name,IGX Thor Developer Kit Mini,,,(title),IGX Thor Developer Kit Mini,NVIDIA_IGX_Thor_Developer_Kit_Mini_datasheet.pdf,1,title,high,
 NVIDIA_IGX_Thor_Developer_Kit_Mini,IGX Thor Developer Kit Mini,sfp_ports,1,,I/O,SFP/QSFP Ports,1,NVIDIA_IGX_Thor_Developer_Kit_Mini_datasheet.pdf,1,table,high,
 NVIDIA_IGX_Thor_Developer_Kit_Mini,IGX Thor Developer Kit Mini,ethernet_max_gbps,25,Gbps,I/O,Max Ethernet Speed,25GbE,NVIDIA_IGX_Thor_Developer_Kit_Mini_datasheet.pdf,1,table,high,
@@ -374,16 +374,16 @@ NVIDIA_Jetson_Xavier_NX_16GB,Jetson Xavier NX 16GB,fp32_tflops,0.845,TFLOPS,Perf
 NVIDIA_Jetson_Xavier_NX_16GB,Jetson Xavier NX 16GB,platform,Jetson,,Compatibility,Compute Platforms,NVIDIA Jetson,NVIDIA_Jetson_Xavier_NX_16GB_datasheet.pdf,1,table,high,'NVIDIA ' prefix removed
 NVIDIA_Jetson_Xavier_NX_16GB,Jetson Xavier NX 16GB,module_family,Jetson Xavier NX,,Compatibility,Compute Module Families,Jetson Xavier NX,NVIDIA_Jetson_Xavier_NX_16GB_datasheet.pdf,1,table,high,
 Neousys_NRU_120S,NRU-120S,product_name,NRU-120S,,,(title),NRU-120S,Neousys_NRU_120S_datasheet.pdf,1,title,high,
-Neousys_NRU_120S,NRU-120S,poe,Yes,,I/O,PoE,Yes,Neousys_NRU_120S_datasheet.pdf,1,table,high,
-Neousys_NRU_120S,NRU-120S,mpcie,Yes,,I/O,mPCIe,Yes,Neousys_NRU_120S_datasheet.pdf,1,table,high,
-Neousys_NRU_120S,NRU-120S,can_bus,Yes,,I/O,CAN Bus,Yes,Neousys_NRU_120S_datasheet.pdf,1,table,high,
-Neousys_NRU_120S,NRU-120S,m2_slot,Yes,,I/O,M.2 Slot,Yes,Neousys_NRU_120S_datasheet.pdf,1,table,high,
+Neousys_NRU_120S,NRU-120S,poe,True,,I/O,PoE,Yes,Neousys_NRU_120S_datasheet.pdf,1,table,high,
+Neousys_NRU_120S,NRU-120S,mpcie,True,,I/O,mPCIe,Yes,Neousys_NRU_120S_datasheet.pdf,1,table,high,
+Neousys_NRU_120S,NRU-120S,can_bus,True,,I/O,CAN Bus,Yes,Neousys_NRU_120S_datasheet.pdf,1,table,high,
+Neousys_NRU_120S,NRU-120S,m2_slot,True,,I/O,M.2 Slot,Yes,Neousys_NRU_120S_datasheet.pdf,1,table,high,
 Neousys_NRU_120S,NRU-120S,m2_keys,M-key 2280,,I/O,M.2 Slots (Key / Size),M-key 2280,Neousys_NRU_120S_datasheet.pdf,1,table,high,
-Neousys_NRU_120S,NRU-120S,sim_slot,Yes,,I/O,SIM Slot,Yes,Neousys_NRU_120S_datasheet.pdf,1,table,high,
+Neousys_NRU_120S,NRU-120S,sim_slot,True,,I/O,SIM Slot,Yes,Neousys_NRU_120S_datasheet.pdf,1,table,high,
 Neousys_NRU_120S,NRU-120S,usb_ports,4,,I/O,USB Ports,4,Neousys_NRU_120S_datasheet.pdf,1,table,high,
-Neousys_NRU_120S,NRU-120S,digital_io,Yes,,I/O,Digital IO,Yes,Neousys_NRU_120S_datasheet.pdf,1,table,high,
-Neousys_NRU_120S,NRU-120S,serial_com,Yes,,I/O,Serial COM,Yes,Neousys_NRU_120S_datasheet.pdf,1,table,high,
-Neousys_NRU_120S,NRU-120S,displayport,Yes,,I/O,DisplayPort,Yes,Neousys_NRU_120S_datasheet.pdf,1,table,high,
+Neousys_NRU_120S,NRU-120S,digital_io,True,,I/O,Digital IO,Yes,Neousys_NRU_120S_datasheet.pdf,1,table,high,
+Neousys_NRU_120S,NRU-120S,serial_com,True,,I/O,Serial COM,Yes,Neousys_NRU_120S_datasheet.pdf,1,table,high,
+Neousys_NRU_120S,NRU-120S,displayport,True,,I/O,DisplayPort,Yes,Neousys_NRU_120S_datasheet.pdf,1,table,high,
 Neousys_NRU_120S,NRU-120S,pcie_max_gen,3,,I/O,PCIe Max Generation,3,Neousys_NRU_120S_datasheet.pdf,1,table,high,
 Neousys_NRU_120S,NRU-120S,m2_slots,1,,I/O,M.2 Slot Count,1,Neousys_NRU_120S_datasheet.pdf,1,table,high,
 Neousys_NRU_120S,NRU-120S,can_ports,1,,I/O,CAN Port Count,1,Neousys_NRU_120S_datasheet.pdf,1,table,high,
@@ -423,23 +423,23 @@ Neousys_NRU_120S,NRU-120S,vibration_rating,"MIL-STD-810G, Method 514.7, Category
 Neousys_NRU_120S,NRU-120S,ai_tops,22,TOPS,Performance,Max AI Performance (TOPS),22 TOPS,Neousys_NRU_120S_datasheet.pdf,2,table,high,
 Neousys_NRU_120S,NRU-120S,ai_perf_basis,INT8 TOPS (dense),,Performance,AI Performance Basis,INT8 TOPS (dense),Neousys_NRU_120S_datasheet.pdf,2,table,high,
 Neousys_NRU_120S,NRU-120S,fp32_tflops,1.41,TFLOPS,Performance,Max FP32 TFLOPS,1.41 TFLOPS,Neousys_NRU_120S_datasheet.pdf,2,table,high,
-Neousys_NRU_120S,NRU-120S,wifi_bt,Yes,,Connectivity,WiFi/Bluetooth,Yes,Neousys_NRU_120S_datasheet.pdf,2,table,high,
+Neousys_NRU_120S,NRU-120S,wifi_bt,True,,Connectivity,WiFi/Bluetooth,Yes,Neousys_NRU_120S_datasheet.pdf,2,table,high,
 Neousys_NRU_120S,NRU-120S,cellular,4G/LTE,,Connectivity,Cellular,4G/LTE,Neousys_NRU_120S_datasheet.pdf,2,table,high,
 Neousys_NRU_120S,NRU-120S,compute_module,Jetson AGX Xavier 32GB,,Compatibility,Compute Modules,Jetson AGX Xavier 32GB,Neousys_NRU_120S_datasheet.pdf,2,table,high,
 Neousys_NRU_120S,NRU-120S,platform,Jetson,,Compatibility,Compute Platforms,NVIDIA Jetson,Neousys_NRU_120S_datasheet.pdf,2,table,high,'NVIDIA ' prefix removed
 Neousys_NRU_120S,NRU-120S,module_family,Jetson AGX Xavier,,Compatibility,Compute Module Families,Jetson AGX Xavier,Neousys_NRU_120S_datasheet.pdf,2,table,high,
 Neousys_NRU_120S,NRU-120S,humidity_rating,"10%~90%, non-condensing",,Environmental,Humidity Rating,"10%~90%, non-condensing",Neousys_NRU_120S_datasheet.pdf,2,table,high,
 Seeed_Studio_reComputer_Industrial_J2012,reComputer Industrial J2012,product_name,reComputer Industrial J2012,,,(title),reComputer Industrial J2012,Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf,1,title,high,
-Seeed_Studio_reComputer_Industrial_J2012,reComputer Industrial J2012,poe,Yes,,I/O,PoE,Yes,Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf,1,table,high,
-Seeed_Studio_reComputer_Industrial_J2012,reComputer Industrial J2012,hdmi,Yes,,I/O,HDMI,Yes,Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf,1,table,high,
-Seeed_Studio_reComputer_Industrial_J2012,reComputer Industrial J2012,mpcie,Yes,,I/O,mPCIe,Yes,Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf,1,table,high,
-Seeed_Studio_reComputer_Industrial_J2012,reComputer Industrial J2012,can_bus,Yes,,I/O,CAN Bus,Yes,Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf,1,table,high,
-Seeed_Studio_reComputer_Industrial_J2012,reComputer Industrial J2012,m2_slot,Yes,,I/O,M.2 Slot,Yes,Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf,1,table,high,
+Seeed_Studio_reComputer_Industrial_J2012,reComputer Industrial J2012,poe,True,,I/O,PoE,Yes,Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf,1,table,high,
+Seeed_Studio_reComputer_Industrial_J2012,reComputer Industrial J2012,hdmi,True,,I/O,HDMI,Yes,Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf,1,table,high,
+Seeed_Studio_reComputer_Industrial_J2012,reComputer Industrial J2012,mpcie,True,,I/O,mPCIe,Yes,Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf,1,table,high,
+Seeed_Studio_reComputer_Industrial_J2012,reComputer Industrial J2012,can_bus,True,,I/O,CAN Bus,Yes,Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf,1,table,high,
+Seeed_Studio_reComputer_Industrial_J2012,reComputer Industrial J2012,m2_slot,True,,I/O,M.2 Slot,Yes,Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf,1,table,high,
 Seeed_Studio_reComputer_Industrial_J2012,reComputer Industrial J2012,m2_keys,"B-key, M-key",,I/O,M.2 Slots (Key / Size),"B-key, M-key",Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf,1,table,high,
-Seeed_Studio_reComputer_Industrial_J2012,reComputer Industrial J2012,sim_slot,Yes,,I/O,SIM Slot,Yes,Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf,1,table,high,
+Seeed_Studio_reComputer_Industrial_J2012,reComputer Industrial J2012,sim_slot,True,,I/O,SIM Slot,Yes,Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf,1,table,high,
 Seeed_Studio_reComputer_Industrial_J2012,reComputer Industrial J2012,usb_ports,5,,I/O,USB Ports,5,Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf,1,table,high,
-Seeed_Studio_reComputer_Industrial_J2012,reComputer Industrial J2012,digital_io,Yes,,I/O,Digital IO,Yes,Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf,1,table,high,
-Seeed_Studio_reComputer_Industrial_J2012,reComputer Industrial J2012,serial_com,Yes,,I/O,Serial COM,Yes,Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf,1,table,high,
+Seeed_Studio_reComputer_Industrial_J2012,reComputer Industrial J2012,digital_io,True,,I/O,Digital IO,Yes,Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf,1,table,high,
+Seeed_Studio_reComputer_Industrial_J2012,reComputer Industrial J2012,serial_com,True,,I/O,Serial COM,Yes,Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf,1,table,high,
 Seeed_Studio_reComputer_Industrial_J2012,reComputer Industrial J2012,mipi_csi_inputs,2,,I/O,MIPI Camera Inputs,2,Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf,1,table,high,
 Seeed_Studio_reComputer_Industrial_J2012,reComputer Industrial J2012,pcie_max_gen,4,,I/O,PCIe Max Generation,4,Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf,1,table,high,
 Seeed_Studio_reComputer_Industrial_J2012,reComputer Industrial J2012,m2_slots,2,,I/O,M.2 Slot Count,2,Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf,1,table,high,
@@ -478,23 +478,23 @@ Seeed_Studio_reComputer_Industrial_J2012,reComputer Industrial J2012,mounting,"D
 Seeed_Studio_reComputer_Industrial_J2012,reComputer Industrial J2012,vibration_rating,"3 Grms @ 5 ~ 500 Hz, random, 1 hr/axis",,Mechanical,Vibration Rating,"3 Grms @ 5 ~ 500 Hz, random, 1 hr/axis",Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf,2,table,high,
 Seeed_Studio_reComputer_Industrial_J2012,reComputer Industrial J2012,ai_tops,21,TOPS,Performance,Max AI Performance (TOPS),21 TOPS,Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf,2,table,high,
 Seeed_Studio_reComputer_Industrial_J2012,reComputer Industrial J2012,fp32_tflops,0.845,TFLOPS,Performance,Max FP32 TFLOPS,0.845 TFLOPS,Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf,2,table,high,
-Seeed_Studio_reComputer_Industrial_J2012,reComputer Industrial J2012,wifi_bt,Yes,,Connectivity,WiFi/Bluetooth,Yes,Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf,2,table,high,
+Seeed_Studio_reComputer_Industrial_J2012,reComputer Industrial J2012,wifi_bt,True,,Connectivity,WiFi/Bluetooth,Yes,Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf,2,table,high,
 Seeed_Studio_reComputer_Industrial_J2012,reComputer Industrial J2012,cellular,5G,,Connectivity,Cellular,5G,Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf,2,table,high,
 Seeed_Studio_reComputer_Industrial_J2012,reComputer Industrial J2012,compute_module,Jetson Xavier NX 16GB,,Compatibility,Compute Modules,Jetson Xavier NX 16GB,Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf,2,table,high,
 Seeed_Studio_reComputer_Industrial_J2012,reComputer Industrial J2012,platform,Jetson,,Compatibility,Compute Platforms,NVIDIA Jetson,Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf,2,table,high,'NVIDIA ' prefix removed
 Seeed_Studio_reComputer_Industrial_J2012,reComputer Industrial J2012,module_family,Jetson Xavier NX,,Compatibility,Compute Module Families,Jetson Xavier NX,Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf,2,table,high,
 Seeed_Studio_reComputer_Industrial_J2012,reComputer Industrial J2012,humidity_rating,95% @ 40 °C (non-condensing),,Environmental,Humidity Rating,95% @ 40 °C (non-condensing),Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf,2,table,high,
 Vecow_EAC_2100,EAC-2100,product_name,EAC-2100,,,(title),EAC-2100,Vecow_EAC_2100_datasheet.pdf,1,title,high,
-Vecow_EAC_2100,EAC-2100,poe,Yes,,I/O,PoE,Yes,Vecow_EAC_2100_datasheet.pdf,1,table,high,
-Vecow_EAC_2100,EAC-2100,hdmi,Yes,,I/O,HDMI,Yes,Vecow_EAC_2100_datasheet.pdf,1,table,high,
-Vecow_EAC_2100,EAC-2100,can_bus,Yes,,I/O,CAN Bus,Yes,Vecow_EAC_2100_datasheet.pdf,1,table,high,
-Vecow_EAC_2100,EAC-2100,m2_slot,Yes,,I/O,M.2 Slot,Yes,Vecow_EAC_2100_datasheet.pdf,1,table,high,
+Vecow_EAC_2100,EAC-2100,poe,True,,I/O,PoE,Yes,Vecow_EAC_2100_datasheet.pdf,1,table,high,
+Vecow_EAC_2100,EAC-2100,hdmi,True,,I/O,HDMI,Yes,Vecow_EAC_2100_datasheet.pdf,1,table,high,
+Vecow_EAC_2100,EAC-2100,can_bus,True,,I/O,CAN Bus,Yes,Vecow_EAC_2100_datasheet.pdf,1,table,high,
+Vecow_EAC_2100,EAC-2100,m2_slot,True,,I/O,M.2 Slot,Yes,Vecow_EAC_2100_datasheet.pdf,1,table,high,
 Vecow_EAC_2100,EAC-2100,m2_keys,"B-key 3052, E-key 2230, M-key 2280",,I/O,M.2 Slots (Key / Size),"B-key 3052, E-key 2230, M-key 2280",Vecow_EAC_2100_datasheet.pdf,1,table,high,
-Vecow_EAC_2100,EAC-2100,sim_slot,Yes,,I/O,SIM Slot,Yes,Vecow_EAC_2100_datasheet.pdf,1,table,high,
+Vecow_EAC_2100,EAC-2100,sim_slot,True,,I/O,SIM Slot,Yes,Vecow_EAC_2100_datasheet.pdf,1,table,high,
 Vecow_EAC_2100,EAC-2100,usb_ports,6,,I/O,USB Ports,6,Vecow_EAC_2100_datasheet.pdf,1,table,high,
-Vecow_EAC_2100,EAC-2100,sd_card,Yes,,I/O,SD/TF Card,Yes,Vecow_EAC_2100_datasheet.pdf,1,table,high,
-Vecow_EAC_2100,EAC-2100,serial_com,Yes,,I/O,Serial COM,Yes,Vecow_EAC_2100_datasheet.pdf,1,table,high,
-Vecow_EAC_2100,EAC-2100,displayport,Yes,,I/O,DisplayPort,Yes,Vecow_EAC_2100_datasheet.pdf,1,table,high,
+Vecow_EAC_2100,EAC-2100,sd_card,True,,I/O,SD/TF Card,Yes,Vecow_EAC_2100_datasheet.pdf,1,table,high,
+Vecow_EAC_2100,EAC-2100,serial_com,True,,I/O,Serial COM,Yes,Vecow_EAC_2100_datasheet.pdf,1,table,high,
+Vecow_EAC_2100,EAC-2100,displayport,True,,I/O,DisplayPort,Yes,Vecow_EAC_2100_datasheet.pdf,1,table,high,
 Vecow_EAC_2100,EAC-2100,m2_slots,3,,I/O,M.2 Slot Count,3,Vecow_EAC_2100_datasheet.pdf,1,table,high,
 Vecow_EAC_2100,EAC-2100,can_ports,1,,I/O,CAN Port Count,1,Vecow_EAC_2100_datasheet.pdf,1,table,high,
 Vecow_EAC_2100,EAC-2100,ethernet_ports,4,,I/O,Ethernet Ports,4,Vecow_EAC_2100_datasheet.pdf,1,table,high,
@@ -550,48 +550,43 @@ NVIDIA_IGX_Thor_Developer_Kit_Mini,IGX Thor Developer Kit Mini,caveats,"form_fac
 NVIDIA_Jetson_AGX_Orin_32GB,Jetson AGX Orin 32GB,manufacturer,NVIDIA,,,(file name prefix),NVIDIA_Jetson_AGX_Orin_32GB_datasheet.pdf,NVIDIA_Jetson_AGX_Orin_32GB_datasheet.pdf,1,filename,medium,no Manufacturer row; taken from file name
 NVIDIA_Jetson_AGX_Orin_32GB,Jetson AGX Orin 32GB,product_category,Module,,,derived from device_type,device_type=System-on-Module,NVIDIA_Jetson_AGX_Orin_32GB_datasheet.pdf,1,derived,derived,from Device Type
 NVIDIA_Jetson_AGX_Orin_32GB,Jetson AGX Orin 32GB,ai_tops_peak,241,,,derived from ai_tops + ai_tops_super,"ai_tops=200, ai_tops_super=241",NVIDIA_Jetson_AGX_Orin_32GB_datasheet.pdf,1,derived,derived,max of base and Super mode
-NVIDIA_Jetson_AGX_Orin_32GB,Jetson AGX Orin 32GB,tops_per_watt,5.0,,,derived from ai_tops + power_max_w,"ai_tops=200, power_max_w=40",NVIDIA_Jetson_AGX_Orin_32GB_datasheet.pdf,1,derived,derived,ai_tops / power_max_w (base mode)
 NVIDIA_Jetson_AGX_Orin_64GB,Jetson AGX Orin 64GB,manufacturer,NVIDIA,,,(file name prefix),NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf,NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf,1,filename,medium,no Manufacturer row; taken from file name
 NVIDIA_Jetson_AGX_Orin_64GB,Jetson AGX Orin 64GB,product_category,Module,,,derived from device_type,device_type=System-on-Module,NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf,1,derived,derived,from Device Type
 NVIDIA_Jetson_AGX_Orin_64GB,Jetson AGX Orin 64GB,ai_perf_basis,INT8 TOPS (sparse),,,(summary text),275 INT8 TOPS (sparse),NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf,1,summary,medium,summary figure 275 matches ai_tops
 NVIDIA_Jetson_AGX_Orin_64GB,Jetson AGX Orin 64GB,ai_tops_peak,275,,,derived from ai_tops + ai_tops_super,ai_tops=275,NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf,1,derived,derived,max of base and Super mode
-NVIDIA_Jetson_AGX_Orin_64GB,Jetson AGX Orin 64GB,tops_per_watt,4.58,,,derived from ai_tops + power_max_w,"ai_tops=275, power_max_w=60",NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf,1,derived,derived,ai_tops / power_max_w (base mode)
 NVIDIA_Jetson_AGX_Orin_Industrial,Jetson AGX Orin Industrial,manufacturer,NVIDIA,,,(file name prefix),NVIDIA_Jetson_AGX_Orin_Industrial_datasheet.pdf,NVIDIA_Jetson_AGX_Orin_Industrial_datasheet.pdf,1,filename,medium,no Manufacturer row; taken from file name
 NVIDIA_Jetson_AGX_Orin_Industrial,Jetson AGX Orin Industrial,product_category,Module,,,derived from device_type,device_type=System-on-Module,NVIDIA_Jetson_AGX_Orin_Industrial_datasheet.pdf,1,derived,derived,from Device Type
 NVIDIA_Jetson_AGX_Orin_Industrial,Jetson AGX Orin Industrial,ai_perf_basis,INT8 TOPS (sparsity not stated),,,(summary text),248 INT8 TOPS,NVIDIA_Jetson_AGX_Orin_Industrial_datasheet.pdf,1,summary,medium,summary figure 248 matches ai_tops
 NVIDIA_Jetson_AGX_Orin_Industrial,Jetson AGX Orin Industrial,ai_tops_peak,248,,,derived from ai_tops + ai_tops_super,ai_tops=248,NVIDIA_Jetson_AGX_Orin_Industrial_datasheet.pdf,1,derived,derived,max of base and Super mode
-NVIDIA_Jetson_AGX_Orin_Industrial,Jetson AGX Orin Industrial,tops_per_watt,3.31,,,derived from ai_tops + power_max_w,"ai_tops=248, power_max_w=75",NVIDIA_Jetson_AGX_Orin_Industrial_datasheet.pdf,1,derived,derived,ai_tops / power_max_w (base mode)
+NVIDIA_Jetson_AGX_Orin_Industrial,Jetson AGX Orin Industrial,caveats,TOPS sparsity not stated (sparse and dense figures differ about 2x),,,QA checks,1 finding(s),NVIDIA_Jetson_AGX_Orin_Industrial_datasheet.pdf,1,derived,derived,
 NVIDIA_Jetson_AGX_Thor_T5000,Jetson AGX Thor T5000,manufacturer,NVIDIA,,,(file name prefix),NVIDIA_Jetson_AGX_Thor_T5000_datasheet.pdf,NVIDIA_Jetson_AGX_Thor_T5000_datasheet.pdf,1,filename,medium,no Manufacturer row; taken from file name
 NVIDIA_Jetson_AGX_Thor_T5000,Jetson AGX Thor T5000,product_category,Module,,,derived from device_type,device_type=System-on-Module,NVIDIA_Jetson_AGX_Thor_T5000_datasheet.pdf,1,derived,derived,from Device Type
 NVIDIA_Jetson_AGX_Thor_T5000,Jetson AGX Thor T5000,ai_tops_peak,1035,,,derived from ai_tops + ai_tops_super,ai_tops=1035,NVIDIA_Jetson_AGX_Thor_T5000_datasheet.pdf,1,derived,derived,max of base and Super mode
-NVIDIA_Jetson_AGX_Thor_T5000,Jetson AGX Thor T5000,tops_per_watt,7.96,,,derived from ai_tops + power_max_w,"ai_tops=1035, power_max_w=130",NVIDIA_Jetson_AGX_Thor_T5000_datasheet.pdf,1,derived,derived,ai_tops / power_max_w (base mode)
 NVIDIA_Jetson_AGX_Thor_T5000,Jetson AGX Thor T5000,caveats,TOPS precision/sparsity not stated,,,QA checks,1 finding(s),NVIDIA_Jetson_AGX_Thor_T5000_datasheet.pdf,1,derived,derived,
 NVIDIA_Jetson_AGX_Xavier_32GB,Jetson AGX Xavier 32GB,manufacturer,NVIDIA,,,(file name prefix),NVIDIA_Jetson_AGX_Xavier_32GB_datasheet.pdf,NVIDIA_Jetson_AGX_Xavier_32GB_datasheet.pdf,1,filename,medium,no Manufacturer row; taken from file name
 NVIDIA_Jetson_AGX_Xavier_32GB,Jetson AGX Xavier 32GB,product_category,Module,,,derived from device_type,device_type=System-on-Module,NVIDIA_Jetson_AGX_Xavier_32GB_datasheet.pdf,1,derived,derived,from Device Type
 NVIDIA_Jetson_AGX_Xavier_32GB,Jetson AGX Xavier 32GB,ai_perf_basis,INT8 TOPS (sparsity not stated),,,(summary text),32 INT8 TOPS,NVIDIA_Jetson_AGX_Xavier_32GB_datasheet.pdf,1,summary,medium,summary figure 32 matches ai_tops
 NVIDIA_Jetson_AGX_Xavier_32GB,Jetson AGX Xavier 32GB,ai_tops_peak,32,,,derived from ai_tops + ai_tops_super,ai_tops=32,NVIDIA_Jetson_AGX_Xavier_32GB_datasheet.pdf,1,derived,derived,max of base and Super mode
-NVIDIA_Jetson_AGX_Xavier_32GB,Jetson AGX Xavier 32GB,tops_per_watt,1.07,,,derived from ai_tops + power_max_w,"ai_tops=32, power_max_w=30",NVIDIA_Jetson_AGX_Xavier_32GB_datasheet.pdf,1,derived,derived,ai_tops / power_max_w (base mode)
+NVIDIA_Jetson_AGX_Xavier_32GB,Jetson AGX Xavier 32GB,caveats,TOPS sparsity not stated (sparse and dense figures differ about 2x),,,QA checks,1 finding(s),NVIDIA_Jetson_AGX_Xavier_32GB_datasheet.pdf,1,derived,derived,
 NVIDIA_Jetson_Nano,Jetson Nano,manufacturer,NVIDIA,,,(file name prefix),NVIDIA_Jetson_Nano_datasheet.pdf,NVIDIA_Jetson_Nano_datasheet.pdf,1,filename,medium,no Manufacturer row; taken from file name
 NVIDIA_Jetson_Nano,Jetson Nano,product_category,Module,,,derived from device_type,device_type=System-on-Module,NVIDIA_Jetson_Nano_datasheet.pdf,1,derived,derived,from Device Type
 NVIDIA_Jetson_Orin_NX_16GB,Jetson Orin NX 16GB,manufacturer,NVIDIA,,,(file name prefix),NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf,NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf,1,filename,medium,no Manufacturer row; taken from file name
 NVIDIA_Jetson_Orin_NX_16GB,Jetson Orin NX 16GB,product_category,Module,,,derived from device_type,device_type=System-on-Module,NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf,1,derived,derived,from Device Type
 NVIDIA_Jetson_Orin_NX_16GB,Jetson Orin NX 16GB,ai_perf_basis,INT8 TOPS (sparsity not stated),,,(summary text),157 INT8 TOPS (Super mode),NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf,1,summary,medium,summary figure 157 matches ai_tops_super
 NVIDIA_Jetson_Orin_NX_16GB,Jetson Orin NX 16GB,ai_tops_peak,157,,,derived from ai_tops + ai_tops_super,"ai_tops=100, ai_tops_super=157",NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf,1,derived,derived,max of base and Super mode
-NVIDIA_Jetson_Orin_NX_16GB,Jetson Orin NX 16GB,tops_per_watt,4.0,,,derived from ai_tops + power_max_w,"ai_tops=100, power_max_w=25",NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf,1,derived,derived,ai_tops / power_max_w (base mode)
+NVIDIA_Jetson_Orin_NX_16GB,Jetson Orin NX 16GB,caveats,TOPS sparsity not stated (sparse and dense figures differ about 2x),,,QA checks,1 finding(s),NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf,1,derived,derived,
 NVIDIA_Jetson_Orin_Nano_8GB,Jetson Orin Nano 8GB,manufacturer,NVIDIA,,,(file name prefix),NVIDIA_Jetson_Orin_Nano_8GB_datasheet.pdf,NVIDIA_Jetson_Orin_Nano_8GB_datasheet.pdf,1,filename,medium,no Manufacturer row; taken from file name
 NVIDIA_Jetson_Orin_Nano_8GB,Jetson Orin Nano 8GB,product_category,Module,,,derived from device_type,device_type=System-on-Module,NVIDIA_Jetson_Orin_Nano_8GB_datasheet.pdf,1,derived,derived,from Device Type
 NVIDIA_Jetson_Orin_Nano_8GB,Jetson Orin Nano 8GB,ai_perf_basis,INT8 TOPS (sparsity not stated),,,(summary text),67 INT8 TOPS (Super mode),NVIDIA_Jetson_Orin_Nano_8GB_datasheet.pdf,1,summary,medium,summary figure 67 matches ai_tops_super
 NVIDIA_Jetson_Orin_Nano_8GB,Jetson Orin Nano 8GB,ai_tops_peak,67,,,derived from ai_tops + ai_tops_super,"ai_tops=40, ai_tops_super=67",NVIDIA_Jetson_Orin_Nano_8GB_datasheet.pdf,1,derived,derived,max of base and Super mode
-NVIDIA_Jetson_Orin_Nano_8GB,Jetson Orin Nano 8GB,tops_per_watt,2.67,,,derived from ai_tops + power_max_w,"ai_tops=40, power_max_w=15",NVIDIA_Jetson_Orin_Nano_8GB_datasheet.pdf,1,derived,derived,ai_tops / power_max_w (base mode)
+NVIDIA_Jetson_Orin_Nano_8GB,Jetson Orin Nano 8GB,caveats,TOPS sparsity not stated (sparse and dense figures differ about 2x),,,QA checks,1 finding(s),NVIDIA_Jetson_Orin_Nano_8GB_datasheet.pdf,1,derived,derived,
 NVIDIA_Jetson_Orin_Nano_Super_Developer_Kit,Jetson Orin Nano Super Developer Kit,manufacturer,NVIDIA,,,(file name prefix),NVIDIA_Jetson_Orin_Nano_Super_Developer_Kit_datasheet.pdf,NVIDIA_Jetson_Orin_Nano_Super_Developer_Kit_datasheet.pdf,1,filename,medium,no Manufacturer row; taken from file name
 NVIDIA_Jetson_Orin_Nano_Super_Developer_Kit,Jetson Orin Nano Super Developer Kit,product_category,Developer Kit,,,derived from device_type,device_type=Developer Kit,NVIDIA_Jetson_Orin_Nano_Super_Developer_Kit_datasheet.pdf,1,derived,derived,from Device Type
 NVIDIA_Jetson_Orin_Nano_Super_Developer_Kit,Jetson Orin Nano Super Developer Kit,ai_tops_peak,67,,,derived from ai_tops + ai_tops_super,"ai_tops=40, ai_tops_super=67",NVIDIA_Jetson_Orin_Nano_Super_Developer_Kit_datasheet.pdf,1,derived,derived,max of base and Super mode
-NVIDIA_Jetson_Orin_Nano_Super_Developer_Kit,Jetson Orin Nano Super Developer Kit,tops_per_watt,2.67,,,derived from ai_tops + power_max_w,"ai_tops=40, power_max_w=15",NVIDIA_Jetson_Orin_Nano_Super_Developer_Kit_datasheet.pdf,1,derived,derived,ai_tops / power_max_w (base mode)
 NVIDIA_Jetson_Orin_Nano_Super_Developer_Kit,Jetson Orin Nano Super Developer Kit,caveats,"form_factor '260-pin SO-DIMM (69.6x45mm)' describes the module, not the Developer Kit. | TOPS precision/sparsity not stated",,,QA checks,2 finding(s),NVIDIA_Jetson_Orin_Nano_Super_Developer_Kit_datasheet.pdf,1,derived,derived,
 NVIDIA_Jetson_T4000,Jetson T4000,manufacturer,NVIDIA,,,(file name prefix),NVIDIA_Jetson_T4000_datasheet.pdf,NVIDIA_Jetson_T4000_datasheet.pdf,1,filename,medium,no Manufacturer row; taken from file name
 NVIDIA_Jetson_T4000,Jetson T4000,product_category,Module,,,derived from device_type,device_type=System-on-Module,NVIDIA_Jetson_T4000_datasheet.pdf,1,derived,derived,from Device Type
 NVIDIA_Jetson_T4000,Jetson T4000,ai_tops_peak,600,,,derived from ai_tops + ai_tops_super,ai_tops=600,NVIDIA_Jetson_T4000_datasheet.pdf,1,derived,derived,max of base and Super mode
-NVIDIA_Jetson_T4000,Jetson T4000,tops_per_watt,8.57,,,derived from ai_tops + power_max_w,"ai_tops=600, power_max_w=70",NVIDIA_Jetson_T4000_datasheet.pdf,1,derived,derived,ai_tops / power_max_w (base mode)
 NVIDIA_Jetson_T4000,Jetson T4000,caveats,TOPS precision/sparsity not stated,,,QA checks,1 finding(s),NVIDIA_Jetson_T4000_datasheet.pdf,1,derived,derived,
 NVIDIA_Jetson_TX2,Jetson TX2,manufacturer,NVIDIA,,,(file name prefix),NVIDIA_Jetson_TX2_datasheet.pdf,NVIDIA_Jetson_TX2_datasheet.pdf,1,filename,medium,no Manufacturer row; taken from file name
 NVIDIA_Jetson_TX2,Jetson TX2,product_category,Module,,,derived from device_type,device_type=System-on-Module,NVIDIA_Jetson_TX2_datasheet.pdf,1,derived,derived,from Device Type
@@ -600,7 +595,7 @@ NVIDIA_Jetson_Xavier_NX_16GB,Jetson Xavier NX 16GB,manufacturer,NVIDIA,,,(file n
 NVIDIA_Jetson_Xavier_NX_16GB,Jetson Xavier NX 16GB,product_category,Module,,,derived from device_type,device_type=System-on-Module,NVIDIA_Jetson_Xavier_NX_16GB_datasheet.pdf,1,derived,derived,from Device Type
 NVIDIA_Jetson_Xavier_NX_16GB,Jetson Xavier NX 16GB,ai_perf_basis,INT8 TOPS (sparsity not stated),,,(summary text),21 INT8 TOPS,NVIDIA_Jetson_Xavier_NX_16GB_datasheet.pdf,1,summary,medium,summary figure 21 matches ai_tops
 NVIDIA_Jetson_Xavier_NX_16GB,Jetson Xavier NX 16GB,ai_tops_peak,21,,,derived from ai_tops + ai_tops_super,ai_tops=21,NVIDIA_Jetson_Xavier_NX_16GB_datasheet.pdf,1,derived,derived,max of base and Super mode
-NVIDIA_Jetson_Xavier_NX_16GB,Jetson Xavier NX 16GB,tops_per_watt,1.05,,,derived from ai_tops + power_max_w,"ai_tops=21, power_max_w=20",NVIDIA_Jetson_Xavier_NX_16GB_datasheet.pdf,1,derived,derived,ai_tops / power_max_w (base mode)
+NVIDIA_Jetson_Xavier_NX_16GB,Jetson Xavier NX 16GB,caveats,TOPS sparsity not stated (sparse and dense figures differ about 2x),,,QA checks,1 finding(s),NVIDIA_Jetson_Xavier_NX_16GB_datasheet.pdf,1,derived,derived,
 Neousys_NRU_120S,NRU-120S,product_category,Edge System,,,derived from device_type,,Neousys_NRU_120S_datasheet.pdf,1,derived,derived,from summary keywords / system I/O present
 Neousys_NRU_120S,NRU-120S,ai_tops_peak,22,,,derived from ai_tops + ai_tops_super,ai_tops=22,Neousys_NRU_120S_datasheet.pdf,2,derived,derived,max of base and Super mode
 Neousys_NRU_120S,NRU-120S,gpu_architecture,Volta,,,inherited from Jetson AGX Xavier 32GB,Volta,NVIDIA_Jetson_AGX_Xavier_32GB_datasheet.pdf,1,inherited,medium,module family 'Jetson AGX Xavier' → NVIDIA_Jetson_AGX_Xavier_32GB_datasheet.pdf
@@ -608,7 +603,7 @@ Neousys_NRU_120S,NRU-120S,caveats,"Product is EOL; the agent should not recommen
 Seeed_Studio_reComputer_Industrial_J2012,reComputer Industrial J2012,product_category,Edge System,,,derived from device_type,,Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf,1,derived,derived,from summary keywords / system I/O present
 Seeed_Studio_reComputer_Industrial_J2012,reComputer Industrial J2012,ai_tops_peak,21,,,derived from ai_tops + ai_tops_super,ai_tops=21,Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf,2,derived,derived,max of base and Super mode
 Seeed_Studio_reComputer_Industrial_J2012,reComputer Industrial J2012,gpu_architecture,Volta,,,inherited from Jetson Xavier NX 16GB,Volta,NVIDIA_Jetson_Xavier_NX_16GB_datasheet.pdf,1,inherited,medium,module family 'Jetson Xavier NX' → NVIDIA_Jetson_Xavier_NX_16GB_datasheet.pdf
-Seeed_Studio_reComputer_Industrial_J2012,reComputer Industrial J2012,caveats,Cooling is 'Fanless' but operating condition says 'Requires airflow'. | Product is EOL; the agent should not recommend it for new designs. | TOPS precision/sparsity not stated,,,QA checks,3 finding(s),Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf,1,derived,derived,
+Seeed_Studio_reComputer_Industrial_J2012,reComputer Industrial J2012,caveats,"Summary says 'PoE opt' (optional), but the table lists poe = True; it may not be standard on every unit. | Cooling is 'Fanless' but operating condition says 'Requires airflow'. | Product is EOL; the agent should not recommend it for new designs. | TOPS precision/sparsity not stated",,,QA checks,4 finding(s),Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf,1,derived,derived,
 Vecow_EAC_2100,EAC-2100,product_category,Edge System,,,derived from device_type,,Vecow_EAC_2100_datasheet.pdf,1,derived,derived,from summary keywords / system I/O present
 Vecow_EAC_2100,EAC-2100,ai_tops_peak,21,,,derived from ai_tops + ai_tops_super,ai_tops=21,Vecow_EAC_2100_datasheet.pdf,2,derived,derived,max of base and Super mode
 Vecow_EAC_2100,EAC-2100,gpu_architecture,Volta,,,inherited from Jetson Xavier NX 16GB,Volta,NVIDIA_Jetson_Xavier_NX_16GB_datasheet.pdf,1,inherited,medium,module family 'Jetson Xavier NX' → NVIDIA_Jetson_Xavier_NX_16GB_datasheet.pdf

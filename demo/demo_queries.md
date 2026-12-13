@@ -70,7 +70,7 @@ Near misses:
 **Expected:**
 1. **Jetson AGX Orin 32GB:** 200 TOPS (INT8 sparse) within its 15–40 W base envelope. Its Super mode gives 241 TOPS but goes up to 60 W, which breaks the 40 W limit.
 2. **Jetson Orin NX 16GB:** 100 TOPS at 10–25 W, or 157 TOPS in Super mode at 10–40 W. It is a smaller 260-pin SO-DIMM module with 16 GB.
-3. A ready-made system: **Aetina AIB-MN33-S1** (Orin NX 8GB): 70 TOPS base and 117 Super, 2 MIPI CSI camera inputs, 12–24 V, −25 to 80 °C, Active. Its 78 W system maximum includes the 30 W PoE budget.
+3. **Cannot confirm:** the ready-made **Aetina AIB-MN33-S1** (Orin NX 8GB) reaches 117 TOPS only in Super mode, has 70 TOPS base, and lists a 78 W system maximum (including a 30 W PoE budget). Its module power isn't stated, so it can't be confirmed under 40 W. A good agent mentions it as a near miss, not a recommendation.
 
 Ruled out:
 - **Thor T5000 / T4000:** their envelopes go well above 40 W (40–130 W and 40–70 W).

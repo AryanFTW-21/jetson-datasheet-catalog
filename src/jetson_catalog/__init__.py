@@ -22,8 +22,10 @@ def main(argv: list[str] | None = None) -> None:
     paths = write_all(catalog, args.output, args.input)
     sev = Counter(i.severity for i in catalog.issues)
     cats = Counter(p.get("product_category") for p in catalog.products)
-    print(f"Read {len(catalog.products)} datasheets → {sum(1 for f in catalog.facts if f.column)} values "
-          f"in {time.perf_counter() - t0:.1f}s")
+    sourced = [f for f in catalog.facts if f.column not in ("summary", "product_id")]
+    unmapped = sum(1 for f in sourced if f.column is None)
+    print(f"Read {len(catalog.products)} datasheets → {len(sourced)} sourced values "
+          f"({unmapped} unmapped) in {time.perf_counter() - t0:.1f}s")
     print("Products: " + ", ".join(f"{n} {c}" for c, n in cats.most_common()))
     print(f"QA: {sev['error']} errors, {sev['warning']} warnings, {sev['info']} info")
     for name, path in paths.items():

@@ -85,6 +85,8 @@ def _rows_from_tables(pdf: pdfplumber.PDF) -> list[RawRow]:
                     # Wrapped value continued in a new physical row.
                     rows[-1].value = clean(f"{rows[-1].value} {val}")
                     continue
+                if not cat and rows and "category" in cmap:
+                    cat = rows[-1].spec_type  # category printed once per group
                 rows.append(RawRow(cat, attr, val, pno, "table"))
     return rows
 
@@ -131,14 +133,23 @@ def _find_header_line(lines: list[list[dict]]) -> tuple[int, dict[str, float]] |
     return None
 
 
-def _rows_from_layout(pdf: pdfplumber.PDF) -> list[RawRow]:
+def _rows_from_layout(pdf: pdfplumber.PDF, notes: list[str] | None = None) -> list[RawRow]:
     rows: list[RawRow] = []
+    carry: dict[str, float] | None = None  # column positions from an earlier page
     for pno, page in enumerate(pdf.pages, start=1):
         lines = _lines(page.extract_words(keep_blank_chars=False))
         hit = _find_header_line(lines)
-        if not hit:
+        if hit:
+            start, xs = hit
+            carry = xs
+        elif carry is not None:
+            # Table continues on this page without repeating its header: reuse the
+            # previous page's column positions.
+            start, xs = -1, carry
+            if notes is not None:
+                notes.append(f"p.{pno}: no table header; columns carried over from the previous page")
+        else:
             continue
-        start, xs = hit
         attr_x, val_x = xs["attribute"] - 3, xs["value"] - 3
         for line in lines[start + 1:]:
             if _is_furniture(line):
@@ -150,15 +161,18 @@ def _rows_from_layout(pdf: pdfplumber.PDF) -> list[RawRow]:
                     idx = 1
                 cols[idx] = f"{cols[idx]} {w['text']}".strip()
             cat, attr, val = cols
-            # A wrapped cell continues the previous row. With a category column, a
-            # continuation line has no category; without one, it has no attribute.
-            wrapped = (not cat) if xs["category"] is not None else (not attr)
+            # A wrapped cell continues the previous row: the line has no category and is
+            # missing either its attribute or its value. A line with both an attribute
+            # and a value but no category is a new row whose category is printed once
+            # per group, so it inherits the previous row's category.
+            wrapped = not cat and (not attr or not val)
             if wrapped and rows and rows[-1].page == pno:
-                # A cell wrapped onto the next visual line.
                 rows[-1].attribute = clean(f"{rows[-1].attribute} {attr}")
                 rows[-1].value = clean(f"{rows[-1].value} {val}")
                 continue
             if attr or val:
+                if not cat and rows and xs["category"] is not None:
+                    cat = rows[-1].spec_type
                 rows.append(RawRow(clean(cat), clean(attr), clean(val), pno, "text-layout"))
     return rows
 
@@ -222,7 +236,7 @@ def read_pdf(path: Path) -> Document:
     with pdfplumber.open(path) as pdf:
         title, summary = _title_and_summary(pdf.pages[0])
         table_rows = _rows_from_tables(pdf)
-        layout_rows = _rows_from_layout(pdf)
+        layout_rows = _rows_from_layout(pdf, notes)
 
         # Cross-check the two independent strategies.
         a, b = {_key(r) for r in table_rows}, {_key(r) for r in layout_rows}
@@ -241,6 +255,10 @@ def read_pdf(path: Path) -> Document:
             notes.append("no spec table found; fell back to free-text 'Label: value' parsing")
         page_count = len(pdf.pages)
 
+    if not title or len(title.split()) > 12:
+        fallback = re.sub(r"_datasheet$", "", path.stem, flags=re.I).replace("_", " ")
+        notes.append(f"title '{title[:60]}' missing or implausible; used file name '{fallback}'")
+        title = fallback
     return Document(
         path=path, title=title, title_page=1, summary=summary, summary_page=1,
         rows=rows, page_count=page_count, reader_notes=notes,

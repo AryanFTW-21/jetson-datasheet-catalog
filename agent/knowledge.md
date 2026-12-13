@@ -64,7 +64,6 @@ Datasheet summary: "Flagship Blackwell-generation SoM for physical AI/humanoid r
   - AI performance, peak: **1035 TOPS** [NVIDIA_Jetson_AGX_Thor_T5000_datasheet.pdf, p.1] [derived]
   - FP4 AI performance: **2070 TFLOPS** [NVIDIA_Jetson_AGX_Thor_T5000_datasheet.pdf, p.1]
   - FP32 performance: **8.064 TFLOPS** [NVIDIA_Jetson_AGX_Thor_T5000_datasheet.pdf, p.1]
-  - AI efficiency: **7.96 TOPS/W** [NVIDIA_Jetson_AGX_Thor_T5000_datasheet.pdf, p.1] [derived]
 - *Compute*
   - CPU cores: **14** [NVIDIA_Jetson_AGX_Thor_T5000_datasheet.pdf, p.1]
   - GPU CUDA cores: **2560** [NVIDIA_Jetson_AGX_Thor_T5000_datasheet.pdf, p.1]
@@ -95,7 +94,6 @@ Datasheet summary: "Mid-tier Blackwell Thor SoM; up to 1200 FP4 TFLOPS, 64GB mem
   - AI performance, peak: **600 TOPS** [NVIDIA_Jetson_T4000_datasheet.pdf, p.1] [derived]
   - FP4 AI performance: **1200 TFLOPS** [NVIDIA_Jetson_T4000_datasheet.pdf, p.1]
   - FP32 performance: **4.7 TFLOPS** [NVIDIA_Jetson_T4000_datasheet.pdf, p.1]
-  - AI efficiency: **8.57 TOPS/W** [NVIDIA_Jetson_T4000_datasheet.pdf, p.1] [derived]
 - *Compute*
   - CPU cores: **12** [NVIDIA_Jetson_T4000_datasheet.pdf, p.1]
   - GPU CUDA cores: **1536** [NVIDIA_Jetson_T4000_datasheet.pdf, p.1]
@@ -125,7 +123,6 @@ Datasheet summary: "Flagship Ampere SoM; up to 275 INT8 TOPS (sparse), 2048 CUDA
   - AI performance, peak: **275 TOPS** [NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf, p.1] [derived]
   - AI performance basis: **INT8 TOPS (sparse)** [NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf, p.1] [summary]
   - FP32 performance: **5.3 TFLOPS** [NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf, p.1]
-  - AI efficiency: **4.58 TOPS/W** [NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf, p.1] [derived]
 - *Compute*
   - CPU cores: **12** [NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf, p.1]
   - GPU CUDA cores: **2048** [NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf, p.1]
@@ -146,6 +143,7 @@ Datasheet summary: "Flagship Ampere SoM; up to 275 INT8 TOPS (sparse), 2048 CUDA
 ### Jetson AGX Orin Industrial  (Module, NVIDIA)
 Source datasheet: `NVIDIA_Jetson_AGX_Orin_Industrial_datasheet.pdf` (pages 1)
 Datasheet summary: "Industrial-grade Ampere SoM; up to 248 INT8 TOPS, 2048 CUDA + 64 Tensor cores, 64GB LPDDR5, extended temp, 15–75W; pin-compatible with AGX Orin." [NVIDIA_Jetson_AGX_Orin_Industrial_datasheet.pdf, p.1]
+**Caveats (mention these when quoting this product):** TOPS sparsity not stated (sparse and dense figures differ about 2x)
 - *Identity*
   - Manufacturer: **NVIDIA** [NVIDIA_Jetson_AGX_Orin_Industrial_datasheet.pdf, p.1] [filename]
   - Category: **Module** [NVIDIA_Jetson_AGX_Orin_Industrial_datasheet.pdf, p.1] [derived]
@@ -158,7 +156,6 @@ Datasheet summary: "Industrial-grade Ampere SoM; up to 248 INT8 TOPS, 2048 CUDA 
   - AI performance, peak: **248 TOPS** [NVIDIA_Jetson_AGX_Orin_Industrial_datasheet.pdf, p.1] [derived]
   - AI performance basis: **INT8 TOPS (sparsity not stated)** [NVIDIA_Jetson_AGX_Orin_Industrial_datasheet.pdf, p.1] [summary]
   - FP32 performance: **4.8 TFLOPS** [NVIDIA_Jetson_AGX_Orin_Industrial_datasheet.pdf, p.1]
-  - AI efficiency: **3.31 TOPS/W** [NVIDIA_Jetson_AGX_Orin_Industrial_datasheet.pdf, p.1] [derived]
 - *Compute*
   - CPU cores: **12** [NVIDIA_Jetson_AGX_Orin_Industrial_datasheet.pdf, p.1]
   - GPU CUDA cores: **2048** [NVIDIA_Jetson_AGX_Orin_Industrial_datasheet.pdf, p.1]
@@ -192,7 +189,6 @@ Datasheet summary: "Ampere SoM; up to 200 INT8 TOPS (sparse), 1792 CUDA + 56 Ten
   - AI performance, peak: **241 TOPS** [NVIDIA_Jetson_AGX_Orin_32GB_datasheet.pdf, p.1] [derived]
   - AI performance basis: **INT8 TOPS (sparse, Base)** [NVIDIA_Jetson_AGX_Orin_32GB_datasheet.pdf, p.1]
   - FP32 performance: **3.8 TFLOPS** [NVIDIA_Jetson_AGX_Orin_32GB_datasheet.pdf, p.1]
-  - AI efficiency: **5 TOPS/W** [NVIDIA_Jetson_AGX_Orin_32GB_datasheet.pdf, p.1] [derived]
 - *Compute*
   - CPU cores: **8** [NVIDIA_Jetson_AGX_Orin_32GB_datasheet.pdf, p.1]
   - GPU CUDA cores: **1792** [NVIDIA_Jetson_AGX_Orin_32GB_datasheet.pdf, p.1]
@@ -215,6 +211,7 @@ Datasheet summary: "Ampere SoM; up to 200 INT8 TOPS (sparse), 1792 CUDA + 56 Ten
 ### Jetson Orin NX 16GB  (Module, NVIDIA)
 Source datasheet: `NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf` (pages 1)
 Datasheet summary: "Compact Ampere SoM; up to 157 INT8 TOPS (Super mode), 1024 CUDA + 32 Tensor cores, 8-core Cortex-A78AE, 16GB LPDDR5, 10–40W." [NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf, p.1]
+**Caveats (mention these when quoting this product):** TOPS sparsity not stated (sparse and dense figures differ about 2x)
 - *Identity*
   - Manufacturer: **NVIDIA** [NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf, p.1] [filename]
   - Category: **Module** [NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf, p.1] [derived]
@@ -229,7 +226,6 @@ Datasheet summary: "Compact Ampere SoM; up to 157 INT8 TOPS (Super mode), 1024 C
   - AI performance basis: **INT8 TOPS (sparsity not stated)** [NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf, p.1] [summary]
   - FP32 performance: **1.88 TFLOPS** [NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf, p.1]
   - FP32 performance, Super mode: **2.4 TFLOPS** [NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf, p.1]
-  - AI efficiency: **4 TOPS/W** [NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf, p.1] [derived]
 - *Compute*
   - CPU cores: **8** [NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf, p.1]
   - GPU CUDA cores: **1024** [NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf, p.1]
@@ -253,6 +249,7 @@ Datasheet summary: "Compact Ampere SoM; up to 157 INT8 TOPS (Super mode), 1024 C
 ### Jetson Orin Nano 8GB  (Module, NVIDIA)
 Source datasheet: `NVIDIA_Jetson_Orin_Nano_8GB_datasheet.pdf` (pages 1)
 Datasheet summary: "Entry Ampere SoM; up to 67 INT8 TOPS (Super mode), 1024 CUDA + 32 Tensor cores, 6-core Cortex-A78AE, 8GB LPDDR5 (102 GB/s), 7–25W." [NVIDIA_Jetson_Orin_Nano_8GB_datasheet.pdf, p.1]
+**Caveats (mention these when quoting this product):** TOPS sparsity not stated (sparse and dense figures differ about 2x)
 - *Identity*
   - Manufacturer: **NVIDIA** [NVIDIA_Jetson_Orin_Nano_8GB_datasheet.pdf, p.1] [filename]
   - Category: **Module** [NVIDIA_Jetson_Orin_Nano_8GB_datasheet.pdf, p.1] [derived]
@@ -266,7 +263,6 @@ Datasheet summary: "Entry Ampere SoM; up to 67 INT8 TOPS (Super mode), 1024 CUDA
   - AI performance, peak: **67 TOPS** [NVIDIA_Jetson_Orin_Nano_8GB_datasheet.pdf, p.1] [derived]
   - AI performance basis: **INT8 TOPS (sparsity not stated)** [NVIDIA_Jetson_Orin_Nano_8GB_datasheet.pdf, p.1] [summary]
   - FP32 performance, Super mode: **2.1 TFLOPS** [NVIDIA_Jetson_Orin_Nano_8GB_datasheet.pdf, p.1]
-  - AI efficiency: **2.67 TOPS/W** [NVIDIA_Jetson_Orin_Nano_8GB_datasheet.pdf, p.1] [derived]
 - *Compute*
   - CPU cores: **6** [NVIDIA_Jetson_Orin_Nano_8GB_datasheet.pdf, p.1]
   - GPU CUDA cores: **1024** [NVIDIA_Jetson_Orin_Nano_8GB_datasheet.pdf, p.1]
@@ -290,6 +286,7 @@ Datasheet summary: "Entry Ampere SoM; up to 67 INT8 TOPS (Super mode), 1024 CUDA
 ### Jetson AGX Xavier 32GB  (Module, NVIDIA)
 Source datasheet: `NVIDIA_Jetson_AGX_Xavier_32GB_datasheet.pdf` (pages 1)
 Datasheet summary: "Volta SoM; up to 32 INT8 TOPS, 512 CUDA + 64 Tensor cores, 8-core Carmel, 32GB LPDDR4x, 10–30W." [NVIDIA_Jetson_AGX_Xavier_32GB_datasheet.pdf, p.1]
+**Caveats (mention these when quoting this product):** TOPS sparsity not stated (sparse and dense figures differ about 2x)
 - *Identity*
   - Manufacturer: **NVIDIA** [NVIDIA_Jetson_AGX_Xavier_32GB_datasheet.pdf, p.1] [filename]
   - Category: **Module** [NVIDIA_Jetson_AGX_Xavier_32GB_datasheet.pdf, p.1] [derived]
@@ -302,7 +299,6 @@ Datasheet summary: "Volta SoM; up to 32 INT8 TOPS, 512 CUDA + 64 Tensor cores, 8
   - AI performance, peak: **32 TOPS** [NVIDIA_Jetson_AGX_Xavier_32GB_datasheet.pdf, p.1] [derived]
   - AI performance basis: **INT8 TOPS (sparsity not stated)** [NVIDIA_Jetson_AGX_Xavier_32GB_datasheet.pdf, p.1] [summary]
   - FP32 performance: **1.41 TFLOPS** [NVIDIA_Jetson_AGX_Xavier_32GB_datasheet.pdf, p.1]
-  - AI efficiency: **1.07 TOPS/W** [NVIDIA_Jetson_AGX_Xavier_32GB_datasheet.pdf, p.1] [derived]
 - *Compute*
   - CPU cores: **8** [NVIDIA_Jetson_AGX_Xavier_32GB_datasheet.pdf, p.1]
   - GPU CUDA cores: **512** [NVIDIA_Jetson_AGX_Xavier_32GB_datasheet.pdf, p.1]
@@ -323,6 +319,7 @@ Datasheet summary: "Volta SoM; up to 32 INT8 TOPS, 512 CUDA + 64 Tensor cores, 8
 ### Jetson Xavier NX 16GB  (Module, NVIDIA)
 Source datasheet: `NVIDIA_Jetson_Xavier_NX_16GB_datasheet.pdf` (pages 1)
 Datasheet summary: "Compact Volta SoM; up to 21 INT8 TOPS, 384 CUDA + 48 Tensor cores, 6-core Carmel, 16GB LPDDR4x, 10–20W." [NVIDIA_Jetson_Xavier_NX_16GB_datasheet.pdf, p.1]
+**Caveats (mention these when quoting this product):** TOPS sparsity not stated (sparse and dense figures differ about 2x)
 - *Identity*
   - Manufacturer: **NVIDIA** [NVIDIA_Jetson_Xavier_NX_16GB_datasheet.pdf, p.1] [filename]
   - Category: **Module** [NVIDIA_Jetson_Xavier_NX_16GB_datasheet.pdf, p.1] [derived]
@@ -335,7 +332,6 @@ Datasheet summary: "Compact Volta SoM; up to 21 INT8 TOPS, 384 CUDA + 48 Tensor 
   - AI performance, peak: **21 TOPS** [NVIDIA_Jetson_Xavier_NX_16GB_datasheet.pdf, p.1] [derived]
   - AI performance basis: **INT8 TOPS (sparsity not stated)** [NVIDIA_Jetson_Xavier_NX_16GB_datasheet.pdf, p.1] [summary]
   - FP32 performance: **0.845 TFLOPS** [NVIDIA_Jetson_Xavier_NX_16GB_datasheet.pdf, p.1]
-  - AI efficiency: **1.05 TOPS/W** [NVIDIA_Jetson_Xavier_NX_16GB_datasheet.pdf, p.1] [derived]
 - *Compute*
   - CPU cores: **6** [NVIDIA_Jetson_Xavier_NX_16GB_datasheet.pdf, p.1]
   - GPU CUDA cores: **384** [NVIDIA_Jetson_Xavier_NX_16GB_datasheet.pdf, p.1]
@@ -370,7 +366,7 @@ Datasheet summary: "IGX Thor system-on-module (P/N 900-23834-0080-000) for custo
   - CPU cores: **14** [NVIDIA_IGX_T5000_datasheet.pdf, p.1]
   - GPU CUDA cores: **2560** [NVIDIA_IGX_T5000_datasheet.pdf, p.1]
   - dGPU support: **No** [NVIDIA_IGX_T5000_datasheet.pdf, p.1] [summary]
-  - Functional safety: **Yes** [NVIDIA_IGX_T5000_datasheet.pdf, p.1] [summary]
+  - Functional safety: **Optional** [NVIDIA_IGX_T5000_datasheet.pdf, p.1] [summary]
 - *Memory*
   - Memory: **128 GB** [NVIDIA_IGX_T5000_datasheet.pdf, p.1]
   - Memory type: **LPDDR5X** [NVIDIA_IGX_T5000_datasheet.pdf, p.1]
@@ -457,7 +453,6 @@ Datasheet summary: "Compact dev kit (67 TOPS Super mode), $249; reference carrie
   - AI performance, Super mode: **67 TOPS** [NVIDIA_Jetson_Orin_Nano_Super_Developer_Kit_datasheet.pdf, p.1]
   - AI performance, peak: **67 TOPS** [NVIDIA_Jetson_Orin_Nano_Super_Developer_Kit_datasheet.pdf, p.1] [derived]
   - FP32 performance, Super mode: **2.1 TFLOPS** [NVIDIA_Jetson_Orin_Nano_Super_Developer_Kit_datasheet.pdf, p.1]
-  - AI efficiency: **2.67 TOPS/W** [NVIDIA_Jetson_Orin_Nano_Super_Developer_Kit_datasheet.pdf, p.1] [derived]
 - *Compute*
   - CPU cores: **6** [NVIDIA_Jetson_Orin_Nano_Super_Developer_Kit_datasheet.pdf, p.1]
   - GPU CUDA cores: **1024** [NVIDIA_Jetson_Orin_Nano_Super_Developer_Kit_datasheet.pdf, p.1]
@@ -687,7 +682,7 @@ Datasheet summary: "Neousys NRU-120S belongs to NRU-120S Series and lists these 
 ### reComputer Industrial J2012  (Edge System, Seeed Studio)
 Source datasheet: `Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf` (pages 1, 2)
 Datasheet summary: "Seeed fanless rugged industrial edge AI computer on Jetson (Xavier NX); 2x RJ45 (PoE opt), RS232/422/485+CAN, IP40, shock 50G, -20~60C, 128GB NVMe, JetPack." [Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf, p.1]
-**Caveats (mention these when quoting this product):** Cooling is 'Fanless' but operating condition says 'Requires airflow'. | Product is EOL; the agent should not recommend it for new designs. | TOPS precision/sparsity not stated
+**Caveats (mention these when quoting this product):** Summary says 'PoE opt' (optional), but the table lists poe = True; it may not be standard on every unit. | Cooling is 'Fanless' but operating condition says 'Requires airflow'. | Product is EOL; the agent should not recommend it for new designs. | TOPS precision/sparsity not stated
 - *Identity*
   - Manufacturer: **Seeed Studio** [Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf, p.1]
   - Category: **Edge System** [Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf, p.1] [derived]

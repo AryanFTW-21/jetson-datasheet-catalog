@@ -91,3 +91,54 @@ def test_multi_sku_matrix(tmp_path):
             [(60, "AI Performance"), (250, "70 TOPS"), (400, "100 TOPS")]]
     _pdf(tmp_path / "ExampleCo_Family_datasheet.pdf", "Family", rows)
     assert len(build(tmp_path).products) == 2
+
+
+def test_category_printed_once_per_group(tmp_path):
+    """Vendor E: 'Spec type' only on the first row of each group (no ruling lines)."""
+    rows = [[(60, "Spec type"), (150, "Attribute"), (330, "Value")],
+            [(60, "Memory"), (150, "Memory"), (330, "32 GB")],
+            [(150, "Memory Type"), (330, "LPDDR5")],
+            [(60, "Power"), (150, "Power Envelope"), (330, "15-40 W")],
+            [(150, "Max AI Performance, Super mode"), (330, "241 TOPS")],
+            [(150, "(TOPS)")]]
+    _pdf(tmp_path / "ExampleCo_Grouped_datasheet.pdf", "Grouped", rows)
+    p = build(tmp_path).products[0]
+    assert p.get("memory_gb") == 32
+    assert p.get("memory_type") == "LPDDR5"
+    assert p.cells["memory_type"].spec_type == "Memory"          # inherited category
+    assert (p.get("power_min_w"), p.get("power_max_w")) == (15, 40)
+    assert p.get("ai_tops_super") == 241                         # wrapped label joined
+
+
+def test_continuation_page_without_header(tmp_path):
+    """Vendor F: the table runs onto page 2 with no repeated header."""
+    doc = pymupdf.open()
+    p1 = doc.new_page(width=595, height=842)
+    p1.insert_text((60, 70), "Box 2", fontsize=20)
+    p1.insert_text((60, 100), "Rugged edge AI system.", fontsize=10)
+    for y, row in ((140, ("Spec type", "Attribute", "Value")), (156, ("Memory", "Memory", "16 GB"))):
+        for x, t in zip((60, 150, 330), row):
+            p1.insert_text((x, y), t, fontsize=9.5)
+    p2 = doc.new_page(width=595, height=842)
+    for x, t in zip((60, 150, 330), ("I/O", "USB Ports", "4")):
+        p2.insert_text((x, 80), t, fontsize=9.5)
+    doc.save(tmp_path / "ExampleCo_Box_2_datasheet.pdf")
+    cat = build(tmp_path)
+    p = cat.products[0]
+    assert p.get("memory_gb") == 16
+    assert p.get("usb_ports") == 4 and p.cells["usb_ports"].pages == "2"
+    assert any("carried over" in i.message for i in cat.issues)
+
+
+def test_system_on_module_is_a_module(tmp_path):
+    """No Device Type row: 'system-on-module' in the summary must not read as 'system'."""
+    doc = pymupdf.open()
+    page = doc.new_page(width=595, height=842)
+    page.insert_text((60, 70), "Orin X", fontsize=20)
+    page.insert_text((60, 100), "Compact system-on-module for robots.", fontsize=10)
+    page.insert_text((60, 140), "Attribute", fontsize=9.5)
+    page.insert_text((300, 140), "Value", fontsize=9.5)
+    page.insert_text((60, 156), "Memory", fontsize=9.5)
+    page.insert_text((300, 156), "8 GB", fontsize=9.5)
+    doc.save(tmp_path / "ExampleCo_Orin_X_datasheet.pdf")
+    assert build(tmp_path).products[0].get("product_category") == "Module"

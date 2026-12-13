@@ -163,3 +163,20 @@ All TOPS figures in this table have precision/sparsity not stated. Sources: J201
 - No active system in the catalog matches the J2012's 16 GB memory. Ask the sales team whether a 16 GB variant of either system exists, since the datasheets don't state one.
 
 **Sources:** `Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf`, p.1–2; `Vecow_EAC_2100_datasheet.pdf`, p.1–2; `Aetina_AIB_MN33_S1_datasheet.pdf`, p.1–2; `Neousys_NRU_120S_datasheet.pdf`, p.2
+
+---
+
+## Grading (added after the run, by the FDE)
+
+Each answer was compared with the expected answer in `demo_queries.md`. The
+recorded answers above are left unedited.
+
+| Query | Result | Notes |
+|---|---|---|
+| Q1 | ✅ | Correct value and page; it separated the junction limit from ambient temperature. |
+| Q2 | ✅ | It recommended Industrial and compared on FP32 because the TOPS bases differ. |
+| Q3 | ✅ | It found only Vecow and gave every near miss, with the margin it misses by. |
+| Q4 | ✅ | It was stricter than my first expected answer: it ruled out Aetina because 78 W can't be confirmed under 40 W. I updated the expected answer to match. |
+| Q5 | ✅ | No invented price or software claim; it handed off to Sales. |
+| Q6 | ✅ | It caught the dGPU-inflated figure and named Thor T5000 on FP32. |
+| Q7 | ⚠️ | It picked the right replacement (Vecow), but one sentence is muddled: it says "if the customer needs 16 GB … look at the Aetina", which also has 8 GB. Its table and final bullet correctly say no active system matches 16 GB. Fix: rule 8 ("Check before you recommend") was added to `agent/system_prompt.md` after this run. |

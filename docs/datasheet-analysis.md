@@ -11,7 +11,7 @@ Notes from reading all 20 PDFs in `fde-datasheets.zip` before writing any code.
 | NVIDIA developer kits | 1 | Jetson Orin Nano Super Developer Kit |
 | Partner edge systems | 5 | AI Blox Blox MX1010-1, Aetina AIB-MN33-S1, Neousys NRU-120S, Seeed reComputer Industrial J2012, Vecow EAC-2100 |
 
-The set covers six GPU generations: Maxwell, Pascal, Volta, Ampere and Blackwell. Lifecycle status ranges from EOL (TX2, NRU-120S, J2012) to Active.
+The set covers five GPU generations: Maxwell, Pascal, Volta, Ampere and Blackwell. Lifecycle status ranges from EOL (TX2, NRU-120S, J2012) to Active.
 
 ## Layout
 
@@ -40,8 +40,8 @@ value*. So I picked attributes that are used as filters or in comparisons:
 | **Must have, as numbers** | AI TOPS (base and Super), FP4 / FP32 TFLOPS, memory GB, memory bandwidth, CPU / CUDA / Tensor cores, power envelope min/max (W), input voltage min/max (V), operating temperature min/max (°C), module TTP / junction temperature | These are the first filters in a design: "≥ 100 TOPS under 25 W", "works at −25 °C". They have to be numbers so the agent can filter and sort instead of reading text. |
 | **Must have, for selection** | Product type (module / dev kit / board kit / system), platform (Jetson / IGX), module family, supported compute module, GPU architecture, lifecycle status, form factor | They decide which products can be compared at all, and they stop the agent from recommending EOL parts or mixing up a SoM with a full box. |
 | **Systems only** | Ethernet ports and max speed, PoE ports / standard / budget, USB, MIPI and GMSL camera inputs, CAN, serial, DIO, M.2 / mPCIe / PCIe, HDMI / DP, SIM, Wi-Fi, cellular, onboard storage, cooling, IP rating, mounting, weight, dimensions | These answer the integrator's questions: "4 cameras, 2 PoE, fanless, DIN rail". |
-| **Kept as text** | Certifications, shock / vibration, humidity, SDK (JetPack) version, temperature conditions, application domains | They need exact wording rather than numbers. Certifications are also split into a list so they can be filtered ("has EN50155?"). |
-| **Low value for the agent** | Marketplace listing, partner program, compute platform | These are the same for almost every product. I keep them in the long `Specs` sheet but not as main catalog columns. |
+| **Kept as text** | Certifications, shock / vibration, humidity, SDK (JetPack) version, temperature conditions, application domains | They need exact wording rather than numbers. Certifications stay as the printed comma-separated list; turning them into one yes/no column each is on the change list. |
+| **Low value for the agent** | Marketplace listing, partner program | Nearly the same for every product. They are kept as columns at the end of the catalog (Compliance & software group), so they are there if asked, but they never drive filtering. |
 
 ## What I noticed
 

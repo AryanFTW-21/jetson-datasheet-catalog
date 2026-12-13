@@ -65,3 +65,46 @@ def test_bool(raw, expected):
 def test_int():
     assert parse_int("2,048")[0] == [2048]
     assert parse_int("n/a")[0] == [None]
+
+
+# --- Values from other vendors' wording: parse correctly or raise a CHECK note ---
+
+from jetson_catalog.normalize import is_check  # noqa: E402
+
+
+def test_list_of_power_modes():
+    assert parse_range("15W / 30W / 50W", "W")[0] == [15, 50]
+
+
+def test_speed_with_port_multiplier():
+    assert parse_speed("4x 1GbE")[0] == [1]
+    assert parse_speed("1 GigE")[0] == [1]
+
+
+@pytest.mark.parametrize("raw", ["10GbE", "USB 3.2 Gen 2 x4"])
+def test_count_that_is_not_a_count_is_flagged(raw):
+    values, note = parse_int(raw)
+    assert values == [None] and is_check(note)
+
+
+def test_counts():
+    assert parse_int("4x")[0] == [4]
+    assert parse_int("2 ports")[0] == [2]
+    assert parse_int("2,560")[0] == [2560]
+
+
+def test_storage_without_unit_is_flagged():
+    values, note = parse_quantity("M.2 2280 NVMe", "GB")
+    assert is_check(note)
+    assert values != [0.2]
+
+
+@pytest.mark.parametrize("raw,expected", [
+    ("Not available", False), ("Unsupported", False), ("N/A", None), ("-", None), ("—", None),
+])
+def test_bool_negatives_and_unknowns(raw, expected):
+    assert parse_bool(raw)[0] == [expected]
+
+
+def test_dims_with_x_and_no_spaces():
+    assert parse_dims("100x87mm")[0] == [100, 87, None]

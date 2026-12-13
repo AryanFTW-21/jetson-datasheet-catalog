@@ -61,8 +61,7 @@ def summary_facts(doc: Document) -> list[Fact]:
         out.append(_fact(doc, "dgpu_support", True, m.group(0)))
 
     if m := re.search(r"(optional\s+)?functional safety", s, re.I):
-        note = "optional" if m.group(1) else ""
-        out.append(_fact(doc, "functional_safety", True, m.group(0), note))
+        out.append(_fact(doc, "functional_safety", "Optional" if m.group(1) else "Yes", m.group(0)))
 
     if m := re.search(r"built on the ((?:Jetson|IGX)\s[\w ]+?) module", s):
         out.append(_fact(doc, "compute_module", m.group(1), m.group(0)))
@@ -85,6 +84,20 @@ def perf_basis_mentions(doc: Document) -> list[tuple[float, str, str]]:
         sparsity = "sparse" if "sparse" in qual else ("dense" if "dense" in qual else "sparsity not stated")
         basis = f"{m.group(2).upper()} {m.group(3).upper()} ({sparsity})"
         out.append((to_float(m.group(1)), basis, m.group(0)))
+    return out
+
+
+OPTIONAL_FEATURES = {"poe": "poe", "wi-fi": "wifi_bt", "wifi": "wifi_bt", "5g": "cellular", "lte": "cellular",
+                     "can": "can_bus", "nvme": "storage_gb"}
+
+
+def optional_mentions(doc: Document) -> list[tuple[str, str]]:
+    """'(PoE opt)', 'optional Wi-Fi' → [('poe', 'PoE opt')]: features the summary calls optional."""
+    out = []
+    for m in re.finditer(r"\b(PoE|Wi-?Fi|5G|LTE|CAN|NVMe)\s+(?:opt|optional)\b|\boptional\s+(PoE|Wi-?Fi|5G|LTE|CAN|NVMe)\b",
+                         doc.summary, re.I):
+        word = (m.group(1) or m.group(2)).lower()
+        out.append((OPTIONAL_FEATURES[word], m.group(0)))
     return out
 
 

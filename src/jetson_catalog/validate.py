@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from .models import Issue
 from .schema import COLUMNS, MODULE
-from .summary_rules import mentions
+from .summary_rules import mentions, optional_mentions
 
 BOUNDS = {
     "ai_tops": (0.1, 5000), "ai_tops_super": (0.1, 5000), "fp4_tflops": (1, 20000),
@@ -102,6 +102,14 @@ def validate(products, links) -> list[Issue]:
                                         f"Summary says '{m.text}', table range(s) {ranges}",
                                         column=RANGE_MENTIONS[m.kind][0][0], evidence=f"{p.doc.file}, p.1"))
 
+        # Summary calls a feature optional while the table states it as present
+        for column, text in optional_mentions(p.doc):
+            if p.get(column) not in (None, False, ""):
+                issues.append(Issue("warning", pid, "summary_optional",
+                                    f"Summary says '{text}' (optional), but the table lists {column} = "
+                                    f"{p.get(column)}; it may not be standard on every unit.",
+                                    column=column, evidence=cite(column)))
+
         # dGPU-inflated TOPS
         if p.get("dgpu_support") is True and p.get("ai_tops"):
             issues.append(Issue("warning", pid, "dgpu_inflated",
@@ -110,9 +118,11 @@ def validate(products, links) -> list[Issue]:
                                 column="ai_tops", evidence=cite("ai_tops")))
 
         # Comparability of AI performance
-        if p.get("ai_tops") is not None and not p.get("ai_perf_basis"):
+        basis = p.get("ai_perf_basis") or ""
+        if p.get("ai_tops") is not None and (not basis or "not stated" in basis):
+            what = "precision or sparsity" if not basis else "sparsity"
             issues.append(Issue("info", pid, "metric_not_comparable",
-                                "ai_tops has no stated precision/sparsity; compare across products with care.",
+                                f"ai_tops has no stated {what}; compare across products with care.",
                                 column="ai_tops", evidence=cite("ai_tops")))
         if p.get("ai_tops") is None and p.get("ai_tops_super") is None:
             alt = [c for c in ("fp4_tflops", "fp16_tflops", "fp32_tflops") if p.get(c) is not None]

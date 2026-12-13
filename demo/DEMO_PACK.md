@@ -18,11 +18,12 @@
   - 5 partner systems: Aetina, Neousys, Seeed, Vecow, AI Blox.
 - **One row per product,** with every spec as a number in a fixed unit (TOPS, W, V, °C, GB…). This is what lets the agent filter and compare exactly.
 - **Every value is traced to its datasheet and page.** Hover over any cell in Excel to see it.
-- **Accuracy: 100% on 1,035 cells** against an independently labelled ground truth (all 20 datasheets × 52 fields). Blanks were checked as well as values, so a value the pipeline invented would count as an error.
+- **Accuracy: 100% on 1,775 cells** against an independently labelled ground truth (all 20 datasheets × 89 fields). Blanks were checked as well as values, so a value the pipeline invented would count as an error. This measures extraction: the catalog says what the datasheets say.
 - **The QA sheet flags issues in their own datasheets.** They're worth knowing before the call:
   - **Neousys NRU-120S** quotes **22 TOPS** (INT8 dense) for an AGX Xavier, while NVIDIA's AGX Xavier sheet says **32 TOPS**.
   - **IGX Orin 700's 1,705 TOPS** includes a discrete GPU, so it isn't comparable with module-only figures.
-  - **Seeed J2012** is listed as "Fanless" and also as "Requires airflow". **AI Blox** copied its vibration rating into its shock rating.
+  - **Seeed J2012** is listed as "Fanless" and also as "Requires airflow", and its table says PoE = Yes while its summary says "PoE opt". **AI Blox** copied its vibration rating into its shock rating.
+  - **IGX T5000's** functional safety is *optional*, not standard.
   - **3 products are EOL** (TX2, NRU-120S, J2012). **15 of 20 have no lifecycle status** at all.
 
 ## 2. Use cases and demo queries

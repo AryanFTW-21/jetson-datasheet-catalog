@@ -59,14 +59,13 @@ COLUMNS: list[Column] = [
     C("fp16_tflops", "FP16 performance", "Performance", "float", "TFLOPS", description="From summary only (Nano, TX2)."),
     C("fp32_tflops", "FP32 performance", "Performance", "float", "TFLOPS", description="Max FP32 TFLOPS, base mode. Most comparable compute metric across all generations."),
     C("fp32_tflops_super", "FP32 performance, Super mode", "Performance", "float", "TFLOPS"),
-    C("tops_per_watt", "AI efficiency", "Performance", "float", "TOPS/W", applies_to=MODULES_AND_KITS, description="DERIVED: ai_tops / power_max_w (base mode)."),
     # --- Compute ---------------------------------------------------------
     C("cpu_cores", "CPU cores", "Compute", "int", description="Systems only state this when they state the exact module."),
     C("cuda_cores", "GPU CUDA cores", "Compute", "int"),
     C("tensor_cores", "Tensor cores", "Compute", "int"),
     C("nvdla_engines", "NVDLA engines", "Compute", "int"),
     C("dgpu_support", "dGPU support", "Compute", "bool", description="From summary text (IGX)."),
-    C("functional_safety", "Functional safety", "Compute", "bool", description="From summary text (IGX)."),
+    C("functional_safety", "Functional safety", "Compute", "text", description="From summary text (IGX): 'Yes' or 'Optional'."),
     # --- Memory ----------------------------------------------------------
     C("memory_gb", "Memory", "Memory", "float", "GB", key_spec=True),
     C("memory_type", "Memory type", "Memory", "text"),

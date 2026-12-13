@@ -1,15 +1,19 @@
 """Turn printed values ("12–24 V", "2,700 g", "25GbE") into typed values.
 
-Each parser returns ``(values, note)``: ``values`` holds one entry per target
-column (``None`` where nothing could be parsed), and ``note`` explains anything
-unusual, such as a unit conversion or an unparseable value.
+Each parser returns ``(values, note)``. ``values`` holds one entry per target
+column (``None`` where nothing could be parsed). ``note`` explains anything
+unusual. A note that starts with ``CHECK:`` means the value may be wrong or
+lossy, and the pipeline raises it as a QA warning. Other notes, such as unit
+conversions, are informational and only go in the Specs sheet.
 """
 
 from __future__ import annotations
 
 import re
 
-NUM = r"[-+]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|[-+]?\.\d+"
+# A number not glued to a preceding letter or dot ("M.2", "Gen2" are not numbers).
+# "x" is allowed before a number so "100x87" still splits into 100 and 87.
+NUM = r"(?<![A-WYZa-wyz.\d])(?:[-+]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|[-+]?\.\d+)"
 NUM_RE = re.compile(NUM)
 RANGE_RE = re.compile(
     rf"(?P<a>{NUM})\s*(?P<ua>[A-Za-z°/]+)?\s*(?:to|~|–|—|-)\s*(?P<b>{NUM})\s*(?P<ub>[A-Za-z°/]+)?",
@@ -37,8 +41,22 @@ FACTORS = {
     ("in", "mm"): 25.4,
 }
 
-TRUE_WORDS = {"yes", "y", "true", "supported", "available", "included", "✓", "x"}
-FALSE_WORDS = {"no", "n", "false", "none", "not supported", "n/a", "-", "—", "✗"}
+TRUE_WORDS = {"yes", "y", "true", "supported", "available", "included", "standard", "✓"}
+FALSE_WORDS = {"no", "n", "false", "none", "not supported", "unsupported", "not available", "✗"}
+UNKNOWN_WORDS = {"n/a", "na", "-", "—", "–", "tbd", "tba", "?", ""}
+NEGATIVE = re.compile(r"\b(no|not|none|unsupported|without|n/a)\b", re.I)
+
+
+def check(note: str) -> str:
+    return f"CHECK: {note}"
+
+
+def is_check(note: str) -> bool:
+    return "CHECK:" in note
+
+
+def join(*notes: str) -> str:
+    return "; ".join(n for n in notes if n)
 
 
 def to_float(token: str) -> float:
@@ -59,7 +77,7 @@ def convert(value: float, unit: str | None, target: str) -> tuple[float, str]:
         return round((value - 32) * 5 / 9, 2), "converted °F→°C"
     factor = FACTORS.get((unit, target))
     if factor is None:
-        return value, f"unexpected unit '{unit}' (expected {target}); value kept as printed"
+        return value, check(f"unexpected unit '{unit}' (expected {target}); value kept as printed")
     return round(value * factor, 6), f"converted {unit}→{target}"
 
 
@@ -67,27 +85,47 @@ def _tidy(v: float) -> float | int:
     return int(v) if float(v).is_integer() else v
 
 
+def _quantities(raw: str) -> list[tuple[float, str | None]]:
+    out = []
+    for m in re.finditer(rf"({NUM})\s*(°\s?[CF]\b|[A-Za-z/]+)?", raw):
+        out.append((to_float(m.group(1)), _unit((m.group(2) or "").replace(" ", ""))))
+    return out
+
+
 def parse_quantity(raw: str, target: str) -> tuple[list, str]:
-    m = re.search(rf"({NUM})\s*(°\s?[CF]|[A-Za-z/]+)?", raw)
-    if not m:
-        return [None], f"no number in '{raw}'"
-    value = to_float(m.group(1))
-    value, note = convert(value, _unit((m.group(2) or "").replace(" ", "")), target)
+    found = _quantities(raw)
+    if not found:
+        return [None], check(f"no number in '{raw}'")
+    value, unit = found[0]
+    value, note = convert(value, unit, target)
+    if unit is None and target and re.search(r"[A-Za-z]", raw):
+        # Text present but no recognised unit after the number: e.g. "M.2 2280 NVMe".
+        note = join(note, check(f"no {target} unit next to the number in '{raw}'"))
+    if len(found) > 1 and not re.search(r"\(|@|per|each", raw):
+        note = join(note, check(f"several numbers in '{raw}'; first kept"))
     return [_tidy(value)], note
 
 
 def parse_int(raw: str, _target: str = "") -> tuple[list, str]:
-    m = NUM_RE.search(raw)
-    if not m:
-        return [None], f"no number in '{raw}'"
-    v = to_float(m.group(0))
+    s = raw.strip()
+    m = re.fullmatch(r"(\d{1,3}(?:,\d{3})+|\d+)\s*(?:x|×)?\s*(?:ports?|channels?|slots?|lanes?|inputs?)?", s, re.I) \
+        or re.match(r"(\d+)\s*(?:x|×)\s", s, re.I)
+    if m:
+        return [int(m.group(1).replace(",", ""))], ""
+    if re.search(r"\d\s*(?:g|m)(?:b|bps|bit)", s, re.I):
+        return [None], check(f"'{raw}' looks like a speed, not a count")
+    nums = NUM_RE.findall(s)
+    if not nums:
+        return [None], check(f"no number in '{raw}'")
+    v = to_float(nums[0])
     if not v.is_integer():
-        return [v], f"expected an integer, got '{raw}'"
-    return [int(v)], ""
+        return [None], check(f"expected a count, got '{raw}'")
+    return [int(v)], check(f"count read from free text '{raw}'")
 
 
 def parse_range(raw: str, target: str) -> tuple[list, str]:
-    """'12–24 V' → [12, 24]; '-25 to +80 °C' → [-25, 80]; '30 W' → [None, 30]."""
+    """'12–24 V' → [12, 24]; '-25 to +80 °C' → [-25, 80]; 'up to 30 W' → [None, 30];
+    '15W / 30W / 50W' (a list of modes) → [15, 50]."""
     s = raw
     m = RANGE_RE.search(s)
     if m:
@@ -100,43 +138,47 @@ def parse_range(raw: str, target: str) -> tuple[list, str]:
         lo, hi = sorted((a, b))
         note = note_a or note_b
         if (a, b) != (lo, hi):
-            note = (note + "; " if note else "") + "range printed high-to-low, reordered"
+            note = join(note, "range printed high-to-low, reordered")
         return [_tidy(lo), _tidy(hi)], note
+    found = _quantities(s)
+    if len(found) > 1 and re.search(r"[/,;|]", s):
+        vals = [convert(v, u, target)[0] for v, u in found]
+        return [_tidy(min(vals)), _tidy(max(vals))], f"list of {len(vals)} values; min and max kept"
     single, note = parse_quantity(raw, target)
     if single[0] is None:
         return [None, None], note
-    upto = re.search(r"\b(up to|max|≤|<=)\b", raw, re.I)
-    if upto:
-        return [None, single[0]], (note + "; " if note else "") + "single 'up to' value stored as max"
-    return [single[0], single[0]], (note + "; " if note else "") + "single value stored as min and max"
+    if re.search(r"\b(up to|max|≤|<=)", raw, re.I):
+        return [None, single[0]], join(note, "single 'up to' value stored as max")
+    return [single[0], single[0]], join(note, "single value stored as min and max")
 
 
 def parse_bool(raw: str, _target: str = "") -> tuple[list, str]:
     s = raw.strip().lower()
-    if s in TRUE_WORDS or s.startswith("yes"):
+    if s in UNKNOWN_WORDS:
+        return [None], f"'{raw}' read as not stated"
+    if s in TRUE_WORDS:
         return [True], ""
-    if s in FALSE_WORDS or s.startswith("no "):
+    if s in FALSE_WORDS or NEGATIVE.search(s):
         return [False], ""
     if s.startswith("opt"):
-        return [None], f"'{raw}': optional, not standard"
+        return [None], check(f"'{raw}': optional, not standard")
     # A count or a description ("2x HDMI 2.0") implies the feature exists.
     if NUM_RE.search(s) or len(s) > 3:
-        return [True], f"'{raw}' read as present"
-    return [None], f"cannot read '{raw}' as yes/no"
+        return [True], check(f"'{raw}' read as present")
+    return [None], check(f"cannot read '{raw}' as yes/no")
 
 
 def parse_speed(raw: str, _target: str = "Gbps") -> tuple[list, str]:
-    """'1GbE' → 1, '25GbE' → 25, '10/100/1000' → 1, '100Mbps' → 0.1."""
-    s = raw.replace(" ", "")
-    best: float | None = None
-    for num, unit in re.findall(r"(\d+(?:\.\d+)?)(G|M)?(?:b|bps|bE|bit)?", s, re.I):
-        v = float(num)
-        if unit.upper() == "M" or (not unit and v >= 10 and "/" in s):
-            v = v / 1000
-        best = v if best is None else max(best, v)
-    if best is None:
-        return [None], f"cannot read speed '{raw}'"
-    return [_tidy(best)], ""
+    """'1GbE' → 1, '25GbE' → 25, '10/100/1000' → 1, '100 Mbps' → 0.1, '4x 1GbE' → 1."""
+    s = re.sub(r"\b\d+\s*[x×]\s*", "", raw)  # drop port multipliers like "4x "
+    with_unit = re.findall(r"(\d+(?:\.\d+)?)\s*(G|M)(?:b|bps|bE|bit|igE)", s, re.I)
+    if with_unit:
+        vals = [float(n) / (1000 if u.upper() == "M" else 1) for n, u in with_unit]
+        return [_tidy(max(vals))], ""
+    bare = [float(n) for n in re.findall(r"\d+(?:\.\d+)?", s)]
+    if bare and "/" in s and max(bare) >= 10:
+        return [_tidy(max(bare) / 1000)], "read as Mbps list (e.g. 10/100/1000)"
+    return [None], check(f"cannot read speed '{raw}'")
 
 
 def parse_dims(raw: str, target: str = "mm") -> tuple[list, str]:
@@ -144,15 +186,16 @@ def parse_dims(raw: str, target: str = "mm") -> tuple[list, str]:
     unit_m = re.search(r"(mm|cm|in)\b", raw)
     unit = _unit(unit_m.group(1)) if unit_m else "mm"
     if len(nums) < 2:
-        return [None, None, None], f"cannot read dimensions '{raw}'"
-    vals, note = [], ""
+        return [None, None, None], check(f"cannot read dimensions '{raw}'")
+    vals, note = [], "" if unit_m else "no unit printed; assumed mm"
     for n in nums[:3]:
-        v, note = convert(to_float(n), unit, target)
+        v, conv = convert(to_float(n), unit, target)
+        note = join(note, conv) if conv and conv not in note else note
         vals.append(_tidy(v))
     while len(vals) < 3:
         vals.append(None)
     if len(nums) > 3:
-        note = (note + "; " if note else "") + "more than 3 numbers; first 3 kept"
+        note = join(note, check("more than 3 numbers; first 3 kept"))
     return vals, note
 
 

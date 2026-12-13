@@ -17,7 +17,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from .models import Document, Fact, Issue
-from .normalize import parse
+from .normalize import is_check, parse
 from .reader import read_pdf
 from .schema import (BOARDKIT, COLUMN_BY_KEY, DEVKIT, MODULE, SYSTEM, rule_for)
 from .summary_rules import perf_basis_mentions, summary_facts
@@ -75,7 +75,7 @@ def extract_facts(doc: Document) -> tuple[list[Fact], list[Issue]]:
             facts.append(Fact(pid, column, value, doc.file, str(row.page), row.method,
                               raw_attribute=row.attribute, raw_value=row.value,
                               spec_type=row.spec_type, unit=col.unit, note=note))
-        if note and ("unexpected" in note or "cannot" in note or "no number" in note):
+        if is_check(note):
             issues.append(Issue("warning", pid, "parse_problem", note, column=",".join(rule.columns),
                                 evidence=f"{doc.file}, p.{row.page}: {row.attribute} = {row.value}"))
     for n in doc.reader_notes:
@@ -133,9 +133,12 @@ def _category(product: Product) -> tuple[str, str]:
     text = f"{product.get('summary') or ''} {product.get('product_name') or ''}".lower()
     if re.search(r"\b(dev(elopment|eloper)? kit)\b", text):
         return DEVKIT, "summary keywords"
+    # Check "system-on-module" before "system", which it contains.
+    if re.search(r"\b(som|system-on-module|system on module)\b", text):
+        return MODULE, "summary keywords"
     if re.search(r"\b(system|computer|box pc|carrier board|platform)\b", text) or product.get("ethernet_ports"):
         return SYSTEM, "summary keywords / system I/O present"
-    if re.search(r"\b(som|system-on-module|module)\b", text):
+    if re.search(r"\bmodule\b", text):
         return MODULE, "summary keywords"
     return SYSTEM, "default"
 
@@ -187,10 +190,6 @@ def enrich(products: list[Product]) -> tuple[list[dict], list[Issue]]:
         peak = max((v for v in (p.get("ai_tops"), p.get("ai_tops_super")) if v is not None), default=None)
         if peak is not None:
             _derived(p, "ai_tops_peak", peak, ["ai_tops", "ai_tops_super"], "max of base and Super mode")
-        if (p.get("ai_tops") and p.get("power_max_w") and cat in (MODULE, DEVKIT, BOARDKIT)
-                and p.get("dgpu_support") is not True):  # dGPU TOPS / no-dGPU watts is meaningless
-            _derived(p, "tops_per_watt", round(p.get("ai_tops") / p.get("power_max_w"), 2),
-                     ["ai_tops", "power_max_w"], "ai_tops / power_max_w (base mode)")
         # Source columns
         pages = sorted({int(x) for f in p.cells.values() for x in f.pages.split(",") if x.strip().isdigit()})
         p.cells["source_file"] = Fact(pid, "source_file", p.doc.file, p.doc.file, "1", "derived",
@@ -243,7 +242,7 @@ def enrich(products: list[Product]) -> tuple[list[dict], list[Issue]]:
     return links, issues
 
 
-CAVEAT_CHECKS = {"cross_datasheet", "dgpu_inflated", "contradiction", "eol", "summary_vs_table",
+CAVEAT_CHECKS = {"cross_datasheet", "dgpu_inflated", "contradiction", "eol", "summary_vs_table", "summary_optional",
                  "conflicting_values", "module_value_on_kit", "system_power_above_module"}
 
 
@@ -251,8 +250,11 @@ def _caveats(products: list[Product], issues: list[Issue]) -> None:
     """Copy the QA findings an agent must mention onto the product row itself."""
     for p in products:
         msgs = [i.message for i in issues if i.product_id == p.product_id and i.check in CAVEAT_CHECKS]
-        if p.get("ai_tops") is not None and not p.get("ai_perf_basis"):
+        basis = p.get("ai_perf_basis") or ""
+        if p.get("ai_tops") is not None and not basis:
             msgs.append("TOPS precision/sparsity not stated")
+        elif p.get("ai_tops") is not None and "not stated" in basis:
+            msgs.append("TOPS sparsity not stated (sparse and dense figures differ about 2x)")
         if msgs:
             p.cells["caveats"] = Fact(p.product_id, "caveats", " | ".join(msgs), p.doc.file, "1", "derived",
                                       raw_attribute="QA checks", raw_value=f"{len(msgs)} finding(s)")

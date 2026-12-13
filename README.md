@@ -14,11 +14,11 @@ modules and partner systems built on them. The work has three parts:
 | | |
 |---|---|
 | Products | 20 (12 modules, 2 developer kits, 1 board kit, 5 partner edge systems) |
-| Values extracted | 614 values with a source; 0 table attributes left unmapped (77 distinct attributes) |
-| **Accuracy** | **100% of 1,035 cells** against independently labelled ground truth ([report](out/eval_report.md)) |
-| QA findings | 16 warnings, 21 info: conflicts between datasheets, dGPU-inflated TOPS, contradictions, EOL parts ([QA sheet](out/qa.csv)) |
-| Runtime | ~0.4 s for 20 PDFs, deterministic |
-| Tests | 38 passing, plus 1 known failure documenting an unsupported layout |
+| Values extracted | 609 values, each with datasheet + page; 0 of 77 distinct table attributes left unmapped |
+| **Accuracy** | **100% of 1,775 cells** (20 products × 89 of the 96 columns) against independently labelled ground truth ([report](out/eval_report.md), [scope](#accuracy)) |
+| QA findings | 17 warnings, 26 info: conflicts between datasheets, dGPU-inflated TOPS, contradictions, EOL parts ([QA sheet](out/qa.csv)) |
+| Runtime | ~0.4 s for 20 PDFs; deterministic (same PDFs → identical catalog) |
+| Tests | 53 passing, plus 1 known failure documenting an unsupported layout |
 
 ### Where each part of the brief is answered
 
@@ -59,7 +59,7 @@ uv run pytest
 uv run jetson-catalog-agent-pack           # writes agent/knowledge.md
 ```
 
-`uv run` installs the dependencies on first use: `pdfplumber`, `pymupdf` and `openpyxl`.
+`uv run` installs the dependencies on first use. The pipeline needs only `pdfplumber` and `openpyxl`; `pymupdf` and `pytest` are dev dependencies used by the tests.
 
 ---
 
@@ -74,7 +74,7 @@ flowchart LR
         R --> T2["Strategy 2<br/>word positions → columns"]
         R --> T3["Strategy 3 (fallback)<br/>'Label: value' lines"]
         T1 -. "cross-check:<br/>must agree row-for-row" .- T2
-        T1 & T2 & T3 --> M["<b>schema.py</b><br/>attribute aliases → 97 columns"]
+        T1 & T2 & T3 --> M["<b>schema.py</b><br/>attribute aliases → 96 columns"]
         M --> N["<b>normalize.py</b><br/>numbers, ranges, units<br/>°F→°C, kg→g, GFLOPS→TFLOPS"]
         R --> S["<b>summary_rules.py</b><br/>price, P/N, lifecycle, dGPU<br/>(fill gaps only)"]
         N & S --> AS["<b>assemble</b><br/>one value per cell<br/>table beats summary"]
@@ -97,7 +97,7 @@ That record ends up as a comment on the Excel cell and as a row in the Specs she
 ```
 src/jetson_catalog/
   reader.py         PDF → title, summary, raw rows (3 strategies + cross-check)
-  schema.py         the catalog design: 97 columns + attribute alias rules
+  schema.py         the catalog design: 96 columns + attribute alias rules
   normalize.py      value parsers and unit conversion
   summary_rules.py  narrow regexes for facts only in the summary paragraph
   pipeline.py       assemble, enrich, link systems to modules
@@ -105,7 +105,7 @@ src/jetson_catalog/
   writer.py         Excel workbook + CSV/JSON
   evaluate.py       accuracy vs ground truth
   agent_pack.py     catalog → Markdown knowledge file for the agent
-tests/              parser tests, synthetic-layout tests, accuracy gate, ground_truth.json
+tests/              parser tests, synthetic-layout tests, accuracy gate, ground_truth*.json
 docs/datasheet-analysis.md   what is in the PDFs and which specs matter, and why
 agent/              system prompt + knowledge file
 demo/               demo queries, expected answers, recorded agent answers, Demo Pack
@@ -121,8 +121,8 @@ out/                the generated catalog (committed)
 | Sheet | Shape | Use it for |
 |---|---|---|
 | **About** | Notes | What's inside, legend, run stats |
-| **Catalog** | 1 row per product × 97 columns | Filtering, sorting, comparing. The main table. |
-| **Specs** | 1 row per extracted value (614) | Citations: datasheet, page, printed text, method, confidence |
+| **Catalog** | 1 row per product × 96 columns | Filtering, sorting, comparing. The main table. |
+| **Specs** | 1 row per extracted value (609) | Citations: datasheet, page, printed text, method, confidence |
 | **Compatibility** | 1 row per kit/system | Which module each system runs, linked to that module's own row |
 | **Dictionary** | 1 row per column | Meaning, unit, which categories it applies to, coverage (e.g. `5/5`) |
 | **QA** | 1 row per finding | Conflicts, caveats, gaps, sorted by severity |
@@ -137,7 +137,8 @@ and `out/catalog.json`.
 - **Typed values with the unit in the column name:** `power_max_w`,
   `op_temp_min_c`, `memory_bw_gbps`. Every number is a real number in one
   canonical unit, so `ai_tops >= 100 and power_max_w <= 40` works directly in
-  Excel or pandas. Ranges are split into `_min` / `_max` columns. Header row 1
+  Excel or pandas. Yes/no specs are real booleans (TRUE/FALSE). Ranges are
+  split into `_min` / `_max` columns. Header row 1
   shows the group (Identity, Performance, Power…) and row 2 the machine key, so
   read it with `pd.read_excel(..., header=1)`.
 - **Blank means "not stated". It never means "No".** Cell colour shows why a
@@ -156,7 +157,7 @@ and `out/catalog.json`.
   together with `ai_perf_basis`, because they measure different things.
 - **Each value records where it came from.** Normal text means it is from the
   spec table. Brown text means it is from the summary paragraph. Blue italic
-  means it is derived (`ai_tops_peak`, `tops_per_watt`, `product_category`) or
+  means it is derived (`ai_tops_peak`, `product_category`) or
   inherited (a system's GPU architecture taken from its module's datasheet,
   with that datasheet cited).
 - **`caveats` column.** It copies the QA findings an agent must mention onto
@@ -184,21 +185,35 @@ and `out/catalog.json`.
 
 ## Accuracy
 
-The ground truth in `tests/ground_truth.json` covers 20 products × 52 fields.
-It was labelled by a separate agent session that never saw this code. That
-session read the PDFs with a **different library** (PyMuPDF; the pipeline uses
-pdfplumber) and checked a sample of its own labels against the PDFs.
-`evaluate.py` scores **every** field, including the ones that should be blank,
-so inventing a value is penalized as well as missing one.
+The ground truth covers **20 products × 89 fields**, in two files:
+- `tests/ground_truth.json`: 52 core fields (identity, performance, memory, power, thermal, key I/O, mechanical).
+- `tests/ground_truth_extra.json`: 39 more (yes/no I/O, counts, text fields, and the summary-only flags `dgpu_support`, `functional_safety`, `lifecycle_until_year`).
+
+Two columns appear in both files, so the total is 89. Both files were labelled
+by separate agent sessions that never saw this code. They read the PDFs with a
+**different library** (PyMuPDF; the pipeline uses pdfplumber) and re-checked
+samples of their labels against the PDFs. `evaluate.py` scores **every** field,
+including the ones that should be blank, so inventing a value is penalized as
+well as missing one.
 
 ```
-Cell accuracy 100.0% on 1035 cells: 411 correct values, 624 correctly blank,
+Cell accuracy 100.0% on 1,775 cells: 565 correct values, 1,210 correctly blank,
 0 wrong, 0 missed, 0 invented (+5 inherited values, reported separately)
 ```
 
-`tests/test_accuracy.py` turns this into a regression gate: any rule change
-that breaks a value fails CI. This score says the pipeline extracts **what the
-datasheets say**. It doesn't say the datasheets are right; the QA sheet covers that.
+**Scope, stated plainly:**
+- **89 of the 96 catalog columns are scored.** The other 7 aren't extracted
+  values: they are IDs and provenance (`product_id`, `source_file`,
+  `source_pages`), derived values (`ai_tops_peak`, `caveats`), the verbatim
+  `summary`, and `ai_perf_basis`, which is my own phrasing.
+- **The field definitions are the catalog's conventions.** For example, the
+  labeller was told "if there is no Power Envelope row, take 'up to N W' from
+  the summary". So the score measures faithful extraction under this schema.
+- **It says the pipeline extracts what the datasheets say**, not that the
+  datasheets are right. The QA sheet covers that.
+- `tests/test_accuracy.py` runs this check whenever the PDFs are present
+  (`uv run pytest`). The PDFs aren't committed, so **CI on GitHub skips it**.
+  CI runs the parser and synthetic-layout tests.
 
 ---
 
@@ -212,9 +227,13 @@ datasheets say**. It doesn't say the datasheets are right; the QA sheet covers t
   CAN FD, RS-232/422/485", and the Orin Nano Super Dev Kit's "compatible with
   all Orin NX/Orin Nano modules". The agent can still read them there, but
   they can't be filtered.
-- **The precision and sparsity behind TOPS is known for only 8 of 15
-  products.** I fill `ai_perf_basis` from the summary only when its number
-  exactly matches a table value. The rest are flagged rather than guessed.
+- **The basis behind TOPS is mostly unknown.** Of the 15 products with a TOPS
+  figure, the precision (INT8) is known for 8, but sparse or dense is stated
+  for only **3**. I fill `ai_perf_basis` from the summary only when its number
+  exactly matches a table value. Every unknown is flagged in QA and in the
+  row's `caveats`, rather than guessed. For the same reason I **dropped a
+  `tops_per_watt` column**: it ranked Thor (basis not stated) above Orin (INT8
+  sparse), which is a comparison the data can't support.
 - **A module named without its own datasheet** (Aetina's Orin NX **8GB**) is
   linked by family to the Orin NX **16GB** row, and the link is labelled as a
   family match.
@@ -256,12 +275,15 @@ doesn't use, to check this directly.
 | 2-column `Parameter / Value` table, **no ruling lines**, other labels and units (°F, kg, `9-36 VDC`, `10/100/1000`) | ✅ Works: the word-position strategy takes over and units are converted |
 | No table at all: `Label: value` lines | ✅ Works through the free-text fallback (medium confidence, flagged in QA) |
 | Unknown attribute labels | ✅ Kept in Specs as `(unmapped)` + QA info, not dropped |
-| A table continued on a new page, header repeated or not | ✅ Handled |
+| Other vendors' value wording (`15W / 30W / 50W`, `4x 1GbE`, `Not available`, `N/A`) | ✅ Parsed (tested). Anything ambiguous (`10GbE` under a count label, `M.2 2280 NVMe` as storage) is left blank and raised as a QA warning instead of stored wrong. |
+| A table continued on a new page, header repeated or not | ✅ Handled; ruled and unruled tables are both tested (QA notes when columns are carried over) |
+| Category printed **once per group** (`Memory` on the first row only) | ✅ Following rows inherit it; wrapped labels are still joined (tested) |
+| No `Device Type` row, summary says "system-on-module" | ✅ Classified as Module, not System (tested) |
 | **One column per SKU** (8GB / 16GB side by side) | ❌ Breaks: the pipeline assumes one product per PDF (`xfail` test). It needs SKU-column detection that splits the PDF into several rows. |
 | **Scanned or image-only PDFs** | ❌ No text layer. Needs an OCR step (e.g. Tesseract) before the reader; still no LLM. |
 | Specs only in **prose or bullets** ("Powered by an 8-core…") | ⚠️ Only the summary regexes apply; most values would be missed |
 | **Two tables side by side** on one page | ⚠️ The ruled-table strategy works, but the word-position fallback would merge the columns |
-| A banner or logo text **larger than the title** | ⚠️ Wrong product name. The file-name fallback exists, but nothing triggers it today. |
+| A banner or logo text **larger than the title** | ⚠️ Wrong product name. The file-name fallback only triggers when no title is found or it is implausibly long (>12 words). |
 | **Decimal commas** (`1,5 W`) or non-English labels | ❌ `1,5` is read as `1`. Needs locale detection. |
 
 ## Where an LLM would have helped
@@ -295,18 +317,25 @@ LLMs aren't allowed between the PDFs and the Excel file, so they belong
 
 What I noticed:
 
+- **An independent code review caught more.** After my own review, a
+  separate review session probed the parsers with other vendors' wording. It
+  found three problems: values parsed silently wrong ("Not available" read as
+  Yes, `10GbE` read as 10 ports), IGX T5000's "optional" functional safety
+  shown as plain Yes, and the reader merging rows when a category is printed
+  once per group. All are fixed, with tests, and doubtful parses now go to QA
+  instead of into a cell.
 - **The Dictionary's coverage column caught a bug.** The first run showed
   `product_id` at **0/20**: the ID column was empty for every product. A
   coverage check on every column is cheap, and it found something the
   accuracy eval didn't score. It's fixed.
-- **The catalog is wide and sparse.** There are 97 columns. For the 12
+- **The catalog is wide and sparse.** There are 96 columns. For the 12
   modules, the ~40 I/O columns are grey, because modules don't have ports.
   Filtering in Excel or pandas isn't affected, but a person reading the
   sheet has to scroll past a lot of empty cells.
 - **Ranking on `ai_tops` alone gives the wrong answer.** It puts IGX Orin 700
   (1,705, including its dGPU) first and leaves out Thor's FP4 figure. That's
-  why `ai_perf_basis` and `caveats` exist, and why the agent prompt has a
-  "compare like with like" rule.
+  why `ai_perf_basis` and `caveats` exist, why the agent prompt has a
+  "compare like with like" rule, and why I dropped `tops_per_watt`.
 - **Systems don't repeat module specs.** Partner systems don't state CPU or
   CUDA cores. I chose to inherit only GPU architecture, which is safe at the
   family level. Inheriting cores from an exact-match module would be

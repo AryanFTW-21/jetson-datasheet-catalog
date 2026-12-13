@@ -1,6 +1,7 @@
 """Score the pipeline against independently labelled ground truth.
 
-``tests/ground_truth.json`` was labelled directly from the PDFs by a separate AI
+``tests/ground_truth.json`` (52 fields) and ``tests/ground_truth_extra.json``
+(39 more: booleans, I/O counts, text fields, summary-only flags) were labelled directly from the PDFs by a separate AI
 session that never saw this code, reading them with PyMuPDF rather than
 pdfplumber, and spot-checked against the PDFs.
 Every field is scored for every product, including fields that should be
@@ -38,8 +39,17 @@ def _equal(pred, truth) -> bool:
     return _norm_str(pred) == _norm_str(truth)
 
 
-def evaluate(input_dir: Path, truth_path: Path) -> dict:
+def load_truth(truth_path: Path) -> dict:
+    """Load ground_truth.json plus any ground_truth_*.json labelled later."""
     truth = json.loads(truth_path.read_text())
+    for extra in sorted(truth_path.parent.glob(truth_path.stem + "_*.json")):
+        for pid, fields in json.loads(extra.read_text()).items():
+            truth.setdefault(pid, {}).update(fields)
+    return truth
+
+
+def evaluate(input_dir: Path, truth_path: Path) -> dict:
+    truth = load_truth(truth_path)
     catalog = build(input_dir)
     products = {p.product_id: p for p in catalog.products}
     outcome = Counter()
