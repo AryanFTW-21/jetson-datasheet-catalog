@@ -50,6 +50,8 @@ def extract_facts(doc: Document) -> tuple[list[Fact], list[Issue]]:
     facts: list[Fact] = []
     issues: list[Issue] = []
     pid = doc.product_id
+    facts.append(Fact(pid, "product_id", pid, doc.file, "1", "filename", raw_attribute="(file name)",
+                      raw_value=doc.file))
     facts.append(Fact(pid, "product_name", doc.title, doc.file, str(doc.title_page), "title",
                       raw_attribute="(title)", raw_value=doc.title))
     if doc.summary:

@@ -1,7 +1,7 @@
 {
   "products": [
     {
-      "product_id": null,
+      "product_id": "AI_Blox_Blox_MX1010_1",
       "product_name": "Blox - MX1010-1",
       "manufacturer": "AI Blox",
       "product_category": "Edge System",
@@ -100,7 +100,7 @@
       "source_pages": "1, 2"
     },
     {
-      "product_id": null,
+      "product_id": "Aetina_AIB_MN33_S1",
       "product_name": "AIB-MN33-S1",
       "manufacturer": "Aetina",
       "product_category": "Edge System",
@@ -199,7 +199,7 @@
       "source_pages": "1, 2"
     },
     {
-      "product_id": null,
+      "product_id": "NVIDIA_IGX_Orin_700",
       "product_name": "IGX Orin 700",
       "manufacturer": "NVIDIA",
       "product_category": "Board Kit",
@@ -298,7 +298,7 @@
       "source_pages": "1"
     },
     {
-      "product_id": null,
+      "product_id": "NVIDIA_IGX_T5000",
       "product_name": "IGX T5000",
       "manufacturer": "NVIDIA",
       "product_category": "Module",
@@ -397,7 +397,7 @@
       "source_pages": "1"
     },
     {
-      "product_id": null,
+      "product_id": "NVIDIA_IGX_Thor_Developer_Kit_Mini",
       "product_name": "IGX Thor Developer Kit Mini",
       "manufacturer": "NVIDIA",
       "product_category": "Developer Kit",
@@ -496,7 +496,7 @@
       "source_pages": "1"
     },
     {
-      "product_id": null,
+      "product_id": "NVIDIA_Jetson_AGX_Orin_32GB",
       "product_name": "Jetson AGX Orin 32GB",
       "manufacturer": "NVIDIA",
       "product_category": "Module",
@@ -595,7 +595,7 @@
       "source_pages": "1"
     },
     {
-      "product_id": null,
+      "product_id": "NVIDIA_Jetson_AGX_Orin_64GB",
       "product_name": "Jetson AGX Orin 64GB",
       "manufacturer": "NVIDIA",
       "product_category": "Module",
@@ -694,7 +694,7 @@
       "source_pages": "1"
     },
     {
-      "product_id": null,
+      "product_id": "NVIDIA_Jetson_AGX_Orin_Industrial",
       "product_name": "Jetson AGX Orin Industrial",
       "manufacturer": "NVIDIA",
       "product_category": "Module",
@@ -793,7 +793,7 @@
       "source_pages": "1"
     },
     {
-      "product_id": null,
+      "product_id": "NVIDIA_Jetson_AGX_Thor_T5000",
       "product_name": "Jetson AGX Thor T5000",
       "manufacturer": "NVIDIA",
       "product_category": "Module",
@@ -892,7 +892,7 @@
       "source_pages": "1"
     },
     {
-      "product_id": null,
+      "product_id": "NVIDIA_Jetson_AGX_Xavier_32GB",
       "product_name": "Jetson AGX Xavier 32GB",
       "manufacturer": "NVIDIA",
       "product_category": "Module",
@@ -991,7 +991,7 @@
       "source_pages": "1"
     },
     {
-      "product_id": null,
+      "product_id": "NVIDIA_Jetson_Nano",
       "product_name": "Jetson Nano",
       "manufacturer": "NVIDIA",
       "product_category": "Module",
@@ -1090,7 +1090,7 @@
       "source_pages": "1"
     },
     {
-      "product_id": null,
+      "product_id": "NVIDIA_Jetson_Orin_NX_16GB",
       "product_name": "Jetson Orin NX 16GB",
       "manufacturer": "NVIDIA",
       "product_category": "Module",
@@ -1189,7 +1189,7 @@
       "source_pages": "1"
     },
     {
-      "product_id": null,
+      "product_id": "NVIDIA_Jetson_Orin_Nano_8GB",
       "product_name": "Jetson Orin Nano 8GB",
       "manufacturer": "NVIDIA",
       "product_category": "Module",
@@ -1288,7 +1288,7 @@
       "source_pages": "1"
     },
     {
-      "product_id": null,
+      "product_id": "NVIDIA_Jetson_Orin_Nano_Super_Developer_Kit",
       "product_name": "Jetson Orin Nano Super Developer Kit",
       "manufacturer": "NVIDIA",
       "product_category": "Developer Kit",
@@ -1387,7 +1387,7 @@
       "source_pages": "1"
     },
     {
-      "product_id": null,
+      "product_id": "NVIDIA_Jetson_T4000",
       "product_name": "Jetson T4000",
       "manufacturer": "NVIDIA",
       "product_category": "Module",
@@ -1486,7 +1486,7 @@
       "source_pages": "1"
     },
     {
-      "product_id": null,
+      "product_id": "NVIDIA_Jetson_TX2",
       "product_name": "Jetson TX2",
       "manufacturer": "NVIDIA",
       "product_category": "Module",
@@ -1585,7 +1585,7 @@
       "source_pages": "1"
     },
     {
-      "product_id": null,
+      "product_id": "NVIDIA_Jetson_Xavier_NX_16GB",
       "product_name": "Jetson Xavier NX 16GB",
       "manufacturer": "NVIDIA",
       "product_category": "Module",
@@ -1684,7 +1684,7 @@
       "source_pages": "1"
     },
     {
-      "product_id": null,
+      "product_id": "Neousys_NRU_120S",
       "product_name": "NRU-120S",
       "manufacturer": "Neousys",
       "product_category": "Edge System",
@@ -1783,7 +1783,7 @@
       "source_pages": "1, 2"
     },
     {
-      "product_id": null,
+      "product_id": "Seeed_Studio_reComputer_Industrial_J2012",
       "product_name": "reComputer Industrial J2012",
       "manufacturer": "Seeed Studio",
       "product_category": "Edge System",
@@ -1882,7 +1882,7 @@
       "source_pages": "1, 2"
     },
     {
-      "product_id": null,
+      "product_id": "Vecow_EAC_2100",
       "product_name": "EAC-2100",
       "manufacturer": "Vecow",
       "product_category": "Edge System",

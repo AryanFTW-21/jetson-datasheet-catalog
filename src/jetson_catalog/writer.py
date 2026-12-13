@@ -172,7 +172,7 @@ def _spec_rows(cat: Catalog) -> list[list]:
     names = {p.product_id: p.get("product_name") for p in cat.products}
     rows = []
     for f in cat.facts:
-        if f.column == "summary":
+        if f.column in ("summary", "product_id"):
             continue
         rows.append([f.product_id, names.get(f.product_id), f.column or "(unmapped)", _cell_value(f.value),
                      f.unit, f.spec_type, f.raw_attribute, f.raw_value, f.file, f.pages, f.method,
